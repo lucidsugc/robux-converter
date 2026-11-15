@@ -418,8 +418,8 @@ a.row:active{transform:none}
     $("orderLine").textContent="Order ID: "+id+(dn?" (Discord: "+dn+")":"");
     lastUser=u;stepForm.hidden=true;stepReceipt.hidden=false;
   }
-  var PAY_NAME={Zelle:"LUCIDSUGC DESIGNS, LLC",Venmo:"LUCIDSUGC Designs, LLC",PayPal:"Lucidsugc Designs LLC"};
-  var PAY_INFO={Zelle:"4046948137",Venmo:"@lucidsugc",PayPal:"@lucidsugcllc",Crypto:"see the #crypto-wallets channel in Lucid's Market on Discord"};
+  var PAY_NAME={Zelle:"lucids ugc",Venmo:"LUCIDSUGC Designs, LLC",PayPal:"Lucidsugc Designs LLC"};
+  var PAY_INFO={Zelle:"lucidsugc",Venmo:"@lucidsugc",PayPal:"@lucidsugcllc",Crypto:"see the #crypto-wallets channel in Lucid's Market on Discord"};
   var stepPay=$("stepPay"),shotIn=$("shot"),shotPrev=$("shotPrev"),placeBtn=$("place"),err2=$("err2"),shotBlob=null,pend=null;
   function fail2(m){err2.textContent=m}
   make.addEventListener("click",function(){
