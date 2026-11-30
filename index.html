@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{if(Date.now()<1796101200000)document.documentElement.className="cyber"}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Robux ↔ USD Converter</title>
 <style>
@@ -87,11 +88,38 @@ a.row:active{transform:none}
 .steps{padding-left:20px;margin:14px 0 0;font-size:.92rem}
 .steps li{margin:6px 0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* ---- Cyber Monday theme (only while the sale runs; the page drops it automatically afterwards) ---- */
+.sale{display:none}
+html.cyber:root{--bg:#050612;--surface:#0a0e22;--ink:#eaf4ff;--muted:#8f9cc0;--line:#1c2650;--accent:#2de2ff;--accent2:#8af1ff;--accent-ink:#031018;--glow:rgba(45,226,255,.3);--flake:rgba(45,226,255,.6);--shadow:rgba(0,0,0,.75);--hotc:#ff3df0;color-scheme:dark}
+html.cyber body{background:radial-gradient(800px 460px at 10% -8%,rgba(255,61,240,.2),transparent 62%),radial-gradient(760px 460px at 105% 2%,rgba(45,226,255,.18),transparent 58%),var(--bg);background-attachment:fixed}
+html.cyber body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(45,226,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(45,226,255,.07) 1px,transparent 1px);background-size:42px 42px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 75%);mask-image:linear-gradient(180deg,#000,transparent 75%)}
+html.cyber .sale{display:block;position:relative;text-align:center;padding:16px 14px 14px;margin:0 0 14px;border-radius:18px;border:1px solid rgba(45,226,255,.5);background:linear-gradient(135deg,rgba(255,61,240,.16),rgba(45,226,255,.12));box-shadow:0 0 0 1px rgba(255,61,240,.25),0 0 34px -6px rgba(45,226,255,.45),inset 0 0 30px -14px rgba(255,61,240,.5)}
+html.cyber .sale-t{font:800 1.9rem/1 var(--serif);letter-spacing:.14em;color:#fff;text-shadow:2px 0 var(--hotc),-2px 0 var(--accent),0 0 22px rgba(45,226,255,.6)}
+html.cyber .sale-s{margin-top:8px;color:var(--ink);font-size:.98rem}
+html.cyber .sale-s b{color:var(--accent2)}
+html.cyber .sale-c{display:inline-block;margin-top:10px;padding:5px 14px;border-radius:999px;border:1px solid rgba(255,61,240,.55);background:rgba(5,6,18,.6);color:var(--muted);font-size:.82rem;letter-spacing:.05em}
+html.cyber .sale-c span{color:#fff;font:700 .95rem ui-monospace,SFMono-Regular,Menlo,monospace;margin-left:4px;text-shadow:0 0 10px var(--hotc)}
+html.cyber h1{background:linear-gradient(90deg,var(--accent2),#b98cff 55%,var(--hotc));-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html.cyber .orn{color:var(--hotc)}
+html.cyber .card{border-color:rgba(45,226,255,.28);box-shadow:0 0 0 1px rgba(45,226,255,.05),0 0 32px -12px rgba(45,226,255,.5),0 24px 44px -30px var(--shadow)}
+html.cyber .field input,html.cyber .txt{background:#060916}
+html.cyber .field input:focus,html.cyber .txt:focus{box-shadow:0 0 0 3px var(--glow),0 0 22px -4px var(--accent)}
+html.cyber .cta,html.cyber .hot{background:linear-gradient(90deg,#2de2ff,#a77bff 55%,#ff3df0);color:#050612;font-weight:700;border-color:transparent}
+html.cyber .cta:hover{box-shadow:0 0 30px -6px var(--hotc),0 0 22px -8px var(--accent)}
+html.cyber .best{background:linear-gradient(90deg,#ff3df0,#a77bff);color:#fff;box-shadow:0 0 14px -2px var(--hotc)}
+html.cyber .theme{border-color:rgba(45,226,255,.35)}
+html.cyber .theme.hot{border-color:transparent}
+html.cyber .notice{border-left-color:var(--hotc)}
+html.cyber .snow i{border-radius:1px;box-shadow:0 0 8px var(--flake)}
+html.cyber .sheet{border-top-color:var(--hotc);box-shadow:0 -10px 50px -18px rgba(45,226,255,.5)}
+html.cyber th{color:var(--accent2)}
 </style>
 </head>
 <body>
 <div class="snow" id="snow" aria-hidden="true"></div>
 <main>
+<div class="sale" id="sale"><div class="sale-t">CYBER MONDAY</div><div class="sale-s"><b>$1 off</b> every 1,000 Robux, on every tier</div><div class="sale-c">Ends in <span id="cd">--:--:--</span></div></div>
 <div class="topbtns"><button class="theme hot" id="grpBtn" type="button">Groups (required)</button><button class="theme" id="payBtn" type="button">Payment methods</button><button class="theme" id="vouchBtn" type="button">Vouch</button></div>
 <h1>Robux ↔ USD converter</h1>
 <p class="lede">Type in either box. The other updates as you go.</p>
@@ -220,11 +248,14 @@ a.row:active{transform:none}
 (function(){
   var ORDER_API="https://robux-orders.rrmuallem.workers.dev";
   var PREVIEW=/[?&]preview=1/.test(location.search);
-  var TIERS=[
+  // Cyber Monday: $1 off per 1,000 Robux until midnight Eastern (Dec 1 2026, 12:00 AM EST), then the normal rates return.
+  var SALE_END=1796101200000,SALE=Date.now()<SALE_END;
+  var REGULAR=[
     {from:0,      to:9999,     perK:7},
     {from:10000,  to:99999,    perK:6.25},
     {from:100000, to:Infinity, perK:5.5}
   ];
+  var TIERS=REGULAR.map(function(t){return {from:t.from,to:t.to,perK:SALE?t.perK-1:t.perK,was:t.perK}});
   var COMMON=[1000,5000,10000,25000,50000,100000,250000,500000];
   var MAX=1e7,FEE=1.05,FEEP=Math.round((FEE-1)*100)+"%";
   var METHODS=["Zelle","Venmo","PayPal","Crypto"];
@@ -240,6 +271,17 @@ a.row:active{transform:none}
       f.style.animationDuration=(24+Math.random()*22)+"s";f.style.animationDelay=(-Math.random()*44)+"s";
       f.style.setProperty("--dx",(Math.random()*70-35)+"px");sn.appendChild(f);
     }
+  })();
+
+  (function(){
+    var cd=$("cd");if(!SALE||!cd)return;
+    function p(n){return (n<10?"0":"")+n}
+    function tick(){
+      var ms=SALE_END-Date.now();
+      if(ms<=0){location.reload();return}
+      var s=Math.floor(ms/1000);cd.textContent=p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60);
+    }
+    tick();setInterval(tick,1000);
   })();
 
   var rbx=$("rbx"),usd=$("usd"),detail=$("detail"),methodSel=$("method"),rows=$("rows"),
@@ -315,7 +357,8 @@ a.row:active{transform:none}
   TIERS.forEach(function(t){
     var tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");
     a.textContent=t.to===Infinity?num(t.from)+" and up":num(t.from)+" - "+num(t.to);
-    b.textContent="$"+t.perK.toFixed(2);
+    if(SALE){var o=document.createElement("s");o.textContent="$"+t.was.toFixed(2);o.style.cssText="color:var(--muted);margin-right:8px;font-size:.85em";b.appendChild(o)}
+    b.appendChild(document.createTextNode("$"+t.perK.toFixed(2)));
     if(t.perK===bestK){var s=document.createElement("strong");s.className="best";s.textContent="Best value";b.appendChild(s)}
     tr.appendChild(a);tr.appendChild(b);tb.appendChild(tr);
   });
