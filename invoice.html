@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your invoice</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#07160f;--ink:#f3eddc;--muted:#a3b5aa;--line:#1f3d31;--accent:#d8b96d;--accent2:#e8d094;--accent-ink:#07160f;
+--navy:#1f2947;--paper:#ffffff;--pink:#15281f;--pm:#5f6b78;--pl:#dfe3ea;--sans:"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root{--bg:#f4efe2;--ink:#15281f;--muted:#5f7167;--line:#e2d9c3;--accent:#9c7a2e;--accent2:#b8943f;--accent-ink:#fffdf8}}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+main{max-width:760px;margin:0 auto;padding:22px 14px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 14px}
+.top h1{font:700 1.25rem/1.2 var(--sans);margin:0}
+.top span{color:var(--muted);font-size:.9rem}
+.paper{background:var(--paper);color:var(--pink);border-radius:14px;overflow:hidden;box-shadow:0 24px 44px -28px rgba(0,0,0,.6)}
+.hd{background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px}
+.hd .co{font-weight:700;font-size:1.15rem;line-height:1.25}
+.hd .inv{text-align:right}
+.hd .inv b{display:block;font-size:1.6rem;letter-spacing:.02em;line-height:1.1}
+.hd .inv span{color:#d9deee;font-weight:700;font-size:.85rem}
+.badge{display:inline-block;margin:12px 22px 0;padding:4px 12px;border-radius:4px;color:#fff;font-weight:700;font-size:.72rem;letter-spacing:.06em}
+.body{padding:6px 22px 22px}
+.meta{display:flex;gap:28px;flex-wrap:wrap;padding:16px 0;border-bottom:1px solid var(--pl)}
+.k{font-size:.66rem;font-weight:700;letter-spacing:.07em;color:var(--pm);text-transform:uppercase}
+.v{font-weight:700;font-size:.92rem;margin-top:2px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px 0}
+@media (max-width:520px){.two{grid-template-columns:1fr;gap:14px}.hd{padding:16px}.body,.badge{margin-left:0}.body{padding:4px 16px 18px}.badge{margin-left:16px}}
+.ln{font-size:.92rem;margin-top:4px;word-break:break-word}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:.9rem;margin-top:5px}
+.kv span:first-child{color:var(--pm)}.kv b{text-align:right;word-break:break-word}
+table{width:100%;border-collapse:collapse;margin-top:6px;font-size:.92rem}
+th{background:var(--navy);color:#fff;text-align:left;font-size:.68rem;letter-spacing:.06em;padding:8px;font-weight:700}
+th:not(:first-child),td:not(:first-child){text-align:right}
+td{padding:10px 8px;border-bottom:1px solid var(--pl);vertical-align:top}
+td small{display:block;color:var(--pm);font-size:.78rem;margin-top:2px;font-weight:400}
+.tot{margin:14px 0 0 auto;max-width:260px}
+.tot .kv{font-size:.92rem}
+.grand{display:flex;justify-content:space-between;align-items:center;background:#eef1f7;padding:10px 12px;margin-top:8px;font-weight:700;border-radius:4px}
+.grand b{font-size:1.25rem}
+.dtab{margin-top:6px}.dtab th{background:#e6e9f1;color:var(--pink)}
+.dtab td,.dtab th{text-align:left!important}
+.scroll{overflow-x:auto}
+.note{font-size:.78rem;color:var(--pm);margin:16px 0 0;line-height:1.5}
+.thanks{font-weight:700;margin-top:16px}
+.btns{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btn{flex:1;min-width:150px;display:block;text-align:center;padding:13px;border:0;border-radius:12px;background:linear-gradient(180deg,var(--accent2),var(--accent));color:var(--accent-ink);font:500 1.02rem var(--sans);cursor:pointer}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:hover{filter:brightness(1.06)}
+.msg{padding:40px 14px;text-align:center;color:var(--muted)}
+@media print{body{background:#fff;color:#000}.top,.btns{display:none}main{padding:0;max-width:none}.paper{box-shadow:none;border-radius:0}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><h1>Your invoice</h1><span id="sub"></span></div>
+  <div id="out"><div class="msg">Loading your invoice...</div></div>
+  <div class="btns" id="btns" hidden>
+    <button class="btn" id="dl" type="button">Download PDF</button>
+    <button class="btn ghost" id="pr" type="button">Print</button>
+  </div>
+</main>
+<script>
+(function(){
+  "use strict";
+  var API="https://robux-orders.rrmuallem.workers.dev";
+  function $(i){return document.getElementById(i)}
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+  var q=new URLSearchParams(location.search),id=String(q.get("id")||""),k=String(q.get("k")||"");
+  function fail(t){$("sub").textContent="";$("out").innerHTML='<div class="msg">'+esc(t)+'</div>'}
+  if(!/^[A-Za-z0-9]{4,16}$/.test(id)||!/^[a-f0-9]{16,64}$/.test(k)){fail("This invoice link isn't valid. Please open the link from your Discord message again.");return}
+  var qs="?id="+encodeURIComponent(id)+"&k="+encodeURIComponent(k);
+  document.title="Invoice "+id.toUpperCase();
+  function draw(d){
+    $("sub").textContent="Order "+d.id;
+    var badge=d.status==="cancelled"?["CANCELLED","#bf382b"]:d.status==="pending"?["PAYMENT PENDING","#cc8c1a"]:null;
+    var h='<div class="paper"><div class="hd"><div class="co">'+esc(d.seller)+'</div><div class="inv"><b>INVOICE</b><span>No. '+esc(d.id)+'</span></div></div>';
+    if(badge)h+='<div class="badge" style="background:'+badge[1]+'">'+badge[0]+'</div>';
+    h+='<div class="body"><div class="meta"><div><div class="k">Order received</div><div class="v">'+esc(d.receivedET)+'</div></div>'
+      +'<div><div class="k">E-delivered on</div><div class="v">'+esc(d.deliveredET||"-")+'</div></div></div>';
+    h+='<div class="two"><div><div class="k">Billed to</div><div class="ln"><b>'+esc(d.billedTo.name)+'</b></div><div class="ln">Discord ID '+esc(d.billedTo.discordId)+'</div>';
+    d.delivery.forEach(function(r){h+='<div class="ln">Roblox: '+esc(r.username)+' (ID '+esc(r.id)+')</div>'});
+    h+='</div><div><div class="k">Payment</div><div class="kv"><span>Method</span><b>'+esc(d.payment.method)+'</b></div>'
+      +'<div class="kv"><span>Amount paid</span><b>'+esc(d.payment.amountPaid)+'</b></div>';
+    if(d.payment.payerName)h+='<div class="kv"><span>Name on '+esc(d.payment.method)+' account</span><b>'+esc(d.payment.payerName)+'</b></div>';
+    h+='<div class="kv"><span>Paid to</span><b>'+esc(d.payment.paidTo)+'</b></div></div></div>';
+    h+='<div class="scroll"><table><thead><tr><th>DESCRIPTION</th><th>QUANTITY</th><th>AMOUNT</th></tr></thead><tbody>'
+      +'<tr><td><b>Robux</b><small>E-Delivered'+(d.item.rounded?'. '+esc(d.item.rounded):'')+'</small></td><td>'+esc(d.item.robux)+' Robux</td><td>'+esc(d.item.base)+'</td></tr>';
+    if(d.item.fee)h+='<tr><td>Payment processing fee ('+esc(d.item.feePercent)+'%)</td><td></td><td>'+esc(d.item.fee)+'</td></tr>';
+    h+='</tbody></table></div><div class="tot"><div class="kv"><span>Subtotal</span><span>'+esc(d.item.base)+'</span></div>';
+    if(d.item.fee)h+='<div class="kv"><span>Fee</span><span>'+esc(d.item.fee)+'</span></div>';
+    h+='<div class="grand"><span>'+(d.status==="cancelled"?"TOTAL (not charged)":"TOTAL PAID")+'</span><b>'+esc(d.item.total)+'</b></div></div>';
+    h+='<div style="margin-top:20px" class="k">Delivery</div><div class="scroll"><table class="dtab"><thead><tr><th>ROBLOX ACCOUNT</th><th>ROBLOX ID</th><th>ROBUX</th><th>E-DELIVERED (ET)</th></tr></thead><tbody>';
+    d.delivery.forEach(function(r){h+='<tr><td><b>'+esc(r.username)+'</b></td><td>'+esc(r.id)+'</td><td>'+esc(r.robux)+'</td><td>'+esc(r.whenET)+'</td></tr>'});
+    h+='</tbody></table></div>';
+    h+='<p class="note">Robux is digitally delivered as a Roblox group payout to the Roblox account listed above. Once digitally delivered, the transaction cannot be reversed. The buyer agreed to the terms of sale on '+esc(d.agreedET)+'.</p>'
+      +'<p class="note">Questions about this invoice? Message @lucidsugc on Discord and mention invoice number '+esc(d.id)+'.</p><p class="thanks">Thank you!</p></div></div>';
+    $("out").innerHTML=h;$("btns").hidden=false;
+  }
+  fetch(API+"/invoice.json"+qs).then(function(r){if(!r.ok)throw new Error("status "+r.status);return r.json()}).then(draw).catch(function(){
+    fail("We couldn't load this invoice. Check that you opened the full link, or message @lucidsugc on Discord with your order number.");
+  });
+  $("pr").addEventListener("click",function(){window.print()});
+  $("dl").addEventListener("click",function(){
+    var b=$("dl");b.textContent="Preparing...";
+    fetch(API+"/invoice.pdf"+qs).then(function(r){if(!r.ok)throw new Error("status");return r.blob()}).then(function(bl){
+      var u=URL.createObjectURL(new Blob([bl],{type:"application/pdf"})),a=document.createElement("a");
+      a.href=u;a.download="invoice-"+id.toUpperCase()+".pdf";document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(u)},4000);b.textContent="Download PDF";
+    }).catch(function(){b.textContent="Download PDF";window.open(API+"/invoice.pdf"+qs,"_blank")});
+  });
+})();
+</script>
+</body>
+</html>
