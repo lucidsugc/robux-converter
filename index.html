@@ -88,6 +88,175 @@ a.row:active{transform:none}
 .help ol{margin:8px 0 0;padding-left:20px}
 .steps{padding-left:20px;margin:14px 0 0;font-size:.92rem}
 .steps li{margin:6px 0}
+.rrow{display:flex;gap:8px;align-items:flex-end}
+.rrow .rcol{flex:1;min-width:0}
+.rrow .ramt{flex:0 0 36%}
+.rrow .rx{flex:none;margin-bottom:10px;width:42px;height:44px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--muted);font:inherit;font-size:1.1rem;cursor:pointer}
+.rrow .rx:hover{border-color:var(--accent);color:var(--ink)}
+.splitbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:-2px 0 10px;font-size:.88rem}
+.splitinfo{width:100%;color:var(--muted)}.splitinfo.good{color:var(--accent)}.splitinfo.bad{color:#e5707a}
+.tut{margin:8px 0 10px}
+.tut svg{display:block;width:100%;height:auto;border-radius:12px}
+.tut .tf{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tutcap{position:relative;min-height:2.6em;margin:6px 0 2px;text-align:center;font-size:.95rem;color:var(--ink);font-weight:600}
+.tutcap span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0}
+.tutdots{display:flex;justify-content:center;gap:6px;margin:2px 0 4px}
+.tutdots i{position:relative;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.tutdots i b{position:absolute;inset:0;border-radius:50%;background:var(--accent);opacity:0}
+.tut .sa,.tut .sb,.tut .sc,.tut .se,.tut .u1,.tut .u2,.tut .cur,.tut .hi,.tut .arw,.tut .ring{opacity:0}
+.tut .sa{animation:tSa 20s infinite}
+.tut .sb{animation:tSb 20s infinite}
+.tut .sc{animation:tSc 20s infinite}
+.tut .se{animation:tSe 20s infinite}
+.tut .u1{animation:tU1 20s infinite}
+.tut .u2{animation:tU2 20s infinite}
+.tut .hi{animation:tHi 20s infinite}
+.tut .arw{animation:tC3 20s infinite}
+.tut .cur{animation:tCur 20s infinite}
+.tut .cov{transform-box:fill-box;transform-origin:100% 50%;animation:tCov 20s infinite}
+.tut .cov2{transform-box:fill-box;transform-origin:100% 50%;animation:tCov2 20s infinite}
+.tut .ring{transform-box:fill-box;transform-origin:50% 50%;animation:tRing 20s infinite}
+.tutcap .c1,.tutdots i:nth-child(1) b{animation:tC1 20s infinite}
+.tutcap .c2,.tutdots i:nth-child(2) b{animation:tC2 20s infinite}
+.tutcap .c3,.tutdots i:nth-child(3) b{animation:tC3 20s infinite}
+.tutcap .c4,.tutdots i:nth-child(4) b{animation:tC4 20s infinite}
+@keyframes tC1{0%{opacity:0}2%,23%{opacity:1}26%,100%{opacity:0}}
+@keyframes tC2{0%,25%{opacity:0}28%,44%{opacity:1}47%,100%{opacity:0}}
+@keyframes tC3{0%,46%{opacity:0}49%,69%{opacity:1}72%,100%{opacity:0}}
+@keyframes tC4{0%,72%{opacity:0}75%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes tSa{0%,11%{opacity:1}14%,96%{opacity:0}99%,100%{opacity:1}}
+@keyframes tSb{0%,12%{opacity:0}15%,27%{opacity:1}30%,100%{opacity:0}}
+@keyframes tSc{0%,28%{opacity:0}31%,70%{opacity:1}73%,100%{opacity:0}}
+@keyframes tSe{0%,72%{opacity:0}75%,96%{opacity:1}98%,100%{opacity:0}}
+@keyframes tU1{0%,26%{opacity:1}29%,96%{opacity:0}99%,100%{opacity:1}}
+@keyframes tU2{0%,28%{opacity:0}31%,96%{opacity:1}99%,100%{opacity:0}}
+@keyframes tHi{0%,50%{opacity:0}52%{opacity:1}57%{opacity:.3}62%{opacity:1}67%{opacity:.3}70%{opacity:1}72%,100%{opacity:0}}
+@keyframes tRing{0%,20%{opacity:0;transform:scale(.5)}22%{opacity:.9;transform:scale(.65)}27%{opacity:0;transform:scale(1.4)}100%{opacity:0}}
+@keyframes tCov{0%,3%{transform:scaleX(1)}9%,95%{transform:scaleX(0)}96%,100%{transform:scaleX(1)}}
+@keyframes tCov2{0%,76%{transform:scaleX(1)}88%,95%{transform:scaleX(0)}96%,100%{transform:scaleX(1)}}
+@keyframes tCur{0%,12%{opacity:0;transform:translate(272px,172px)}14%{opacity:1;transform:translate(272px,172px)}20%,29%{opacity:1;transform:translate(112px,150px)}47%,70%{opacity:1;transform:translate(176px,17px)}76%,95%{opacity:1;transform:translate(150px,96px)}97%{opacity:0;transform:translate(150px,96px)}99%,100%{opacity:0;transform:translate(272px,172px)}}
+@media (prefers-reduced-motion:reduce){
+ .tut .cur,.tut .ring,.tut .sa,.tut .sb,.tut .se,.tut .u1{display:none}.tut .sc,.tut .u2,.tut .hi,.tut .arw{opacity:1;animation:none}
+ .tutcap{min-height:0}.tutcap span{position:static;opacity:1;animation:none;display:block;margin:2px 0}.tutdots{display:none}
+}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;margin:8px 0 2px;background:var(--bg)}
+.seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.85rem;padding:5px 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#1b1608;font-weight:600}
+.tutwrap[hidden]{display:none}
+.tutM .cur,.tutM .ds1,.tutM .ds2,.tutM .ds3,.tutM .ds4,.tutM .ds5,.tutM .ds6,.tutM .ds7,.tutM .ds8{opacity:0}
+.tutM .ds1{animation:mS1 32s infinite}
+.tutM .ds2{animation:mS2 32s infinite}
+.tutM .ds3{animation:mS3 32s infinite}
+.tutM .ds4{animation:mS4 32s infinite}
+.tutM .ds5{animation:mS5 32s infinite}
+.tutM .ds6{animation:mS6 32s infinite}
+.tutM .ds7{animation:mS7 32s infinite}
+.tutM .ds8{animation:mS8 32s infinite}
+.tutM .cur{animation:mCur 32s infinite}
+.tutM .tutcap .c1,.tutM .tutdots i:nth-child(1) b{animation:mC1 32s infinite}
+.tutM .tutcap .c2,.tutM .tutdots i:nth-child(2) b{animation:mC2 32s infinite}
+.tutM .tutcap .c3,.tutM .tutdots i:nth-child(3) b{animation:mC3 32s infinite}
+.tutM .tutcap .c4,.tutM .tutdots i:nth-child(4) b{animation:mC4 32s infinite}
+.tutM .tutcap .c5,.tutM .tutdots i:nth-child(5) b{animation:mC5 32s infinite}
+.tutM .tutcap .c6,.tutM .tutdots i:nth-child(6) b{animation:mC6 32s infinite}
+.tutM .tutcap .c7,.tutM .tutdots i:nth-child(7) b{animation:mC7 32s infinite}
+.tutM .tutcap .c8,.tutM .tutdots i:nth-child(8) b{animation:mC8 32s infinite}
+@keyframes mS1{0%,11%{opacity:1}13%,97.5%{opacity:0}99.2%,100%{opacity:1}}
+@keyframes mC1{0%{opacity:0}2%,10%{opacity:1}12%,100%{opacity:0}}
+@keyframes mS2{0%,13%{opacity:0}15%,23.5%{opacity:1}25.5%,100%{opacity:0}}
+@keyframes mC2{0%,13.5%{opacity:0}15.5%,22.5%{opacity:1}24.5%,100%{opacity:0}}
+@keyframes mS3{0%,25.5%{opacity:0}27.5%,36%{opacity:1}38%,100%{opacity:0}}
+@keyframes mC3{0%,26%{opacity:0}28%,35%{opacity:1}37%,100%{opacity:0}}
+@keyframes mS4{0%,38%{opacity:0}40%,48.5%{opacity:1}50.5%,100%{opacity:0}}
+@keyframes mC4{0%,38.5%{opacity:0}40.5%,47.5%{opacity:1}49.5%,100%{opacity:0}}
+@keyframes mS5{0%,50.5%{opacity:0}52.5%,61%{opacity:1}63%,100%{opacity:0}}
+@keyframes mC5{0%,51%{opacity:0}53%,60%{opacity:1}62%,100%{opacity:0}}
+@keyframes mS6{0%,63%{opacity:0}65%,73.5%{opacity:1}75.5%,100%{opacity:0}}
+@keyframes mC6{0%,63.5%{opacity:0}65.5%,72.5%{opacity:1}74.5%,100%{opacity:0}}
+@keyframes mS7{0%,75.5%{opacity:0}77.5%,86%{opacity:1}88%,100%{opacity:0}}
+@keyframes mC7{0%,76%{opacity:0}78%,85%{opacity:1}87%,100%{opacity:0}}
+@keyframes mS8{0%,88%{opacity:0}90%,97%{opacity:1}98.8%,100%{opacity:0}}
+@keyframes mC8{0%,88.5%{opacity:0}90.5%,96%{opacity:1}98%,100%{opacity:0}}
+.tutM .r1{opacity:0;animation:m_r1 32s infinite}
+.tutM .r2{opacity:0;animation:m_r2 32s infinite}
+.tutM .r3{opacity:0;animation:m_r3 32s infinite}
+.tutM .mTrk{opacity:0;animation:m_mTrk 32s infinite}
+.tutM .mKnb{animation:m_mKnb 32s infinite}
+.tutM .r5{opacity:0;animation:m_r5 32s infinite}
+.tutM .mMenu{opacity:0;animation:m_mMenu 32s infinite}
+.tutM .r6{opacity:0;animation:m_r6 32s infinite}
+.tutM .r7{opacity:0;animation:m_r7 32s infinite}
+.tutM .mToast{opacity:0;animation:m_mToast 32s infinite}
+.tutM .mCov{transform-box:fill-box;transform-origin:100% 50%;animation:m_mCov 32s infinite}
+@keyframes m_r1{0%,6.88%{opacity:0}8.08%,11%{opacity:1}12.5%,100%{opacity:0}}
+@keyframes m_r2{0%,19.38%{opacity:0}20.57%,23.5%{opacity:1}25%,100%{opacity:0}}
+@keyframes m_r3{0%,31.88%{opacity:0}33.08%,36%{opacity:1}37.5%,100%{opacity:0}}
+@keyframes m_mTrk{0%,43.12%{opacity:0}44.38%,50%{opacity:1}50.5%,100%{opacity:0}}
+@keyframes m_mKnb{0%,43.12%{transform:translateX(0)}44.38%,50%{transform:translateX(16px)}50.5%,100%{transform:translateX(0)}}
+@keyframes m_r5{0%,56.88%{opacity:0}58.08%,61%{opacity:1}62.5%,100%{opacity:0}}
+@keyframes m_mMenu{0%,67.5%{opacity:0}68.7%,73.5%{opacity:1}75%,100%{opacity:0}}
+@keyframes m_r6{0%,71.5%{opacity:0}72.7%,73.5%{opacity:1}75%,100%{opacity:0}}
+@keyframes m_r7{0%,80.62%{opacity:0}81.83%,86%{opacity:1}87.5%,100%{opacity:0}}
+@keyframes m_mToast{0%,82.5%{opacity:0}83.7%,86%{opacity:1}87.5%,100%{opacity:0}}
+@keyframes m_mCov{0%,90%{transform:scaleX(1)}96.25%,97.2%{transform:scaleX(0)}98.5%,100%{transform:scaleX(1)}}
+@keyframes mCur{0%,2%{opacity:0;transform:translate(292px,174px)}3.2%{opacity:1;transform:translate(292px,174px)}3.75%,11.88%{opacity:1;transform:translate(60px,160px)}16.25%,24.38%{opacity:1;transform:translate(268px,164px)}28.75%,36.88%{opacity:1;transform:translate(150px,112px)}41.25%,49.38%{opacity:1;transform:translate(264px,84px)}53.75%,61.88%{opacity:1;transform:translate(40px,100px)}65.25%{opacity:1;transform:translate(284px,32px)}70.25%,74.38%{opacity:1;transform:translate(244px,58px)}78.75%,86.88%{opacity:1;transform:translate(160px,126px)}91.25%,96.5%{opacity:1;transform:translate(150px,98px)}97.5%{opacity:0;transform:translate(150px,98px)}99.2%,100%{opacity:0;transform:translate(292px,174px)}}
+@media (prefers-reduced-motion:reduce){
+ .tutM .cur,.tutM .ds1,.tutM .ds2,.tutM .ds3,.tutM .ds4,.tutM .ds5,.tutM .ds7,.tutM .ds8{display:none}
+ .tutM .ds6{opacity:1;animation:none}
+ .tutM .mMenu{opacity:1;animation:none}
+ .tutM .r6{opacity:1;animation:none}
+}
+.tutP .cur,.tutP .ds1,.tutP .ds2,.tutP .ds3,.tutP .ds4,.tutP .ds5,.tutP .ds6{opacity:0}
+.tutP .ds1{animation:pS1 24s infinite}
+.tutP .ds2{animation:pS2 24s infinite}
+.tutP .ds3{animation:pS3 24s infinite}
+.tutP .ds4{animation:pS4 24s infinite}
+.tutP .ds5{animation:pS5 24s infinite}
+.tutP .ds6{animation:pS6 24s infinite}
+.tutP .cur{animation:pCur 24s infinite}
+.tutP .tutcap .c1,.tutP .tutdots i:nth-child(1) b{animation:pC1 24s infinite}
+.tutP .tutcap .c2,.tutP .tutdots i:nth-child(2) b{animation:pC2 24s infinite}
+.tutP .tutcap .c3,.tutP .tutdots i:nth-child(3) b{animation:pC3 24s infinite}
+.tutP .tutcap .c4,.tutP .tutdots i:nth-child(4) b{animation:pC4 24s infinite}
+.tutP .tutcap .c5,.tutP .tutdots i:nth-child(5) b{animation:pC5 24s infinite}
+.tutP .tutcap .c6,.tutP .tutdots i:nth-child(6) b{animation:pC6 24s infinite}
+@keyframes pS1{0%,15.17%{opacity:1}17.17%,97.5%{opacity:0}99.2%,100%{opacity:1}}
+@keyframes pC1{0%{opacity:0}2%,14.17%{opacity:1}16.17%,100%{opacity:0}}
+@keyframes pS2{0%,17.17%{opacity:0}19.17%,31.83%{opacity:1}33.83%,100%{opacity:0}}
+@keyframes pC2{0%,17.67%{opacity:0}19.67%,30.83%{opacity:1}32.83%,100%{opacity:0}}
+@keyframes pS3{0%,33.83%{opacity:0}35.83%,48.5%{opacity:1}50.5%,100%{opacity:0}}
+@keyframes pC3{0%,34.33%{opacity:0}36.33%,47.5%{opacity:1}49.5%,100%{opacity:0}}
+@keyframes pS4{0%,50.5%{opacity:0}52.5%,65.17%{opacity:1}67.17%,100%{opacity:0}}
+@keyframes pC4{0%,51%{opacity:0}53%,64.17%{opacity:1}66.17%,100%{opacity:0}}
+@keyframes pS5{0%,67.17%{opacity:0}69.17%,81.83%{opacity:1}83.83%,100%{opacity:0}}
+@keyframes pC5{0%,67.67%{opacity:0}69.67%,80.83%{opacity:1}82.83%,100%{opacity:0}}
+@keyframes pS6{0%,83.83%{opacity:0}85.83%,97%{opacity:1}98.8%,100%{opacity:0}}
+@keyframes pC6{0%,84.33%{opacity:0}86.33%,96%{opacity:1}98%,100%{opacity:0}}
+.tutP .r1{opacity:0;animation:p_r1 24s infinite}
+.tutP .r2{opacity:0;animation:p_r2 24s infinite}
+.tutP .pTrk{opacity:0;animation:p_pTrk 24s infinite}
+.tutP .pKnb{animation:p_pKnb 24s infinite}
+.tutP .r4{opacity:0;animation:p_r4 24s infinite}
+.tutP .pPop{opacity:0;animation:p_pPop 24s infinite}
+.tutP .r5{opacity:0;animation:p_r5 24s infinite}
+.tutP .pToast{opacity:0;animation:p_pToast 24s infinite}
+.tutP .pCov{transform-box:fill-box;transform-origin:100% 50%;animation:p_pCov 24s infinite}
+@keyframes p_r1{0%,9.17%{opacity:0}10.37%,15.17%{opacity:1}16.67%,100%{opacity:0}}
+@keyframes p_r2{0%,25.83%{opacity:0}27.03%,31.83%{opacity:1}33.33%,100%{opacity:0}}
+@keyframes p_pTrk{0%,40.83%{opacity:0}42.5%,50%{opacity:1}50.5%,100%{opacity:0}}
+@keyframes p_pKnb{0%,40.83%{transform:translateX(0)}42.5%,50%{transform:translateX(16px)}50.5%,100%{transform:translateX(0)}}
+@keyframes p_r4{0%,57.5%{opacity:0}58.7%,65.17%{opacity:1}66.67%,100%{opacity:0}}
+@keyframes p_pPop{0%,60%{opacity:0}61.2%,65.17%{opacity:1}66.67%,100%{opacity:0}}
+@keyframes p_r5{0%,75%{opacity:0}76.2%,81.83%{opacity:1}83.33%,100%{opacity:0}}
+@keyframes p_pToast{0%,77.5%{opacity:0}78.7%,81.83%{opacity:1}83.33%,100%{opacity:0}}
+@keyframes p_pCov{0%,86.67%{transform:scaleX(1)}95%,97.2%{transform:scaleX(0)}98.5%,100%{transform:scaleX(1)}}
+@keyframes pCur{0%,2%{opacity:0;transform:translate(292px,174px)}3.2%{opacity:1;transform:translate(292px,174px)}5%,15.83%{opacity:1;transform:translate(120px,163px)}21.67%,32.5%{opacity:1;transform:translate(70px,112px)}38.33%,49.17%{opacity:1;transform:translate(264px,78px)}55%,65.83%{opacity:1;transform:translate(70px,162px)}71.67%,82.5%{opacity:1;transform:translate(70px,128px)}88.33%,96.5%{opacity:1;transform:translate(150px,98px)}97.5%{opacity:0;transform:translate(150px,98px)}99.2%,100%{opacity:0;transform:translate(292px,174px)}}
+@media (prefers-reduced-motion:reduce){
+ .tutP .cur,.tutP .ds1,.tutP .ds2,.tutP .ds3,.tutP .ds4,.tutP .ds6{display:none}
+ .tutP .ds5{opacity:1;animation:none}
+ .tutP .r5{opacity:1;animation:none}
+ .tutP .pToast{opacity:1;animation:none}
+}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 
 /* ---- Cyber Monday theme (only while the sale runs; the page drops it automatically afterwards) ---- */
@@ -229,29 +398,119 @@ html.viridian th{color:var(--vir2)}
   <div id="stepForm">
    <h2 id="ovTitle">Checkout</h2>
    <p class="detail" id="summary"></p>
-   <label for="user">Roblox username</label>
-   <input class="txt" id="user" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20">
-   <label for="dId">Discord user ID</label>
-   <input class="txt" id="dId" inputmode="numeric" autocomplete="off" maxlength="20">
-   <details class="help"><summary>How do I find my Discord user ID?</summary>
+   <p class="note" id="welcome" hidden style="margin:0 0 10px">Welcome back. Your saved details are filled in. <button class="linkbtn" id="forget" type="button">Not you? Clear them</button></p>
+   <div id="recips">
+    <div class="rrow">
+     <div class="rcol"><label for="user" class="rlab">Roblox user ID</label>
+      <input class="txt" id="user" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="e.g. 123456789"></div>
+     <div class="rcol ramt" hidden><label>Robux</label><input class="txt ramtin" inputmode="numeric" autocomplete="off" maxlength="9"></div>
+    </div>
+   </div>
+   <div class="splitbar">
+    <button class="linkbtn" id="splitOn" type="button">Buying for more than one person?</button>
+    <button class="linkbtn" id="addP" type="button" hidden>+ Add another person</button>
+    <button class="linkbtn" id="evenP" type="button" hidden>Split evenly</button>
+    <button class="linkbtn" id="splitOff" type="button" hidden>Just one person</button>
+    <span class="splitinfo" id="splitInfo" hidden></span>
+   </div>
+   <details class="help"><summary>How do I find a Roblox user ID?</summary>
+    <div class="tut">
+     <svg viewBox="0 0 320 190" role="img" aria-label="Animated guide: search the person's username on Roblox, open their profile under People, find the number in the link, then paste only that number into the box.">
+      <rect x="1" y="1" width="318" height="188" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+      <path d="M1 13a12 12 0 0 1 12-12h294a12 12 0 0 1 12 12v18H1z" fill="var(--line)" opacity=".55"/>
+      <rect x="14" y="8" width="292" height="17" rx="8.5" fill="var(--surface)" stroke="var(--line)"/>
+      <g class="tf" font-size="9" fill="var(--ink)">
+       <g class="u1"><text x="26" y="20" textLength="196" lengthAdjust="spacingAndGlyphs">roblox.com/search/users?keyword=lucidsugc</text></g>
+       <g class="u2">
+        <text x="26" y="20" textLength="92" lengthAdjust="spacingAndGlyphs">roblox.com/users/</text>
+        <rect class="hi" x="116.5" y="11" width="57" height="12" rx="3" fill="var(--accent)"/>
+        <text x="118" y="20" textLength="54" lengthAdjust="spacingAndGlyphs" font-weight="700">5126222239</text>
+        <text x="172" y="20" textLength="43" lengthAdjust="spacingAndGlyphs">/profile</text>
+       </g>
+      </g>
+      <g class="sa"><image x="35" y="68.8" width="250" height="52.5" href="data:image/webp;base64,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"/><rect class="cov" x="76.2" y="77.0" width="84" height="37.0" fill="#fff"/></g>
+      <g class="sb"><image x="60" y="40" width="200" height="137.6" href="data:image/webp;base64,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"/></g>
+      <g class="sc"><image x="15" y="58" width="290" height="83.4" href="data:image/webp;base64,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" preserveAspectRatio="xMidYMid meet"/></g>
+      <g class="arw"><path d="M145 29l-5 8h10z" fill="var(--accent)"/><text x="145" y="52" text-anchor="middle" font-size="9.5" font-weight="700" fill="var(--ink)">this number is the user ID</text></g>
+      <g class="se">
+       <text x="30" y="72" font-size="9.5" fill="var(--muted)">Roblox user ID</text>
+       <rect x="30" y="78" width="260" height="30" rx="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/>
+       <text class="tf" x="42" y="98" font-size="14" font-weight="700" fill="var(--ink)" textLength="84" lengthAdjust="spacingAndGlyphs">5126222239</text>
+       <rect class="cov2" x="38" y="83" width="92" height="20" fill="var(--bg)"/>
+       <text x="160" y="140" text-anchor="middle" font-size="9.5" fill="var(--muted)">Only the number. No spaces or letters.</text>
+      </g>
+      <circle class="ring" cx="108" cy="145" r="30" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      <g class="cur"><path d="M0 0l0 15l4-4l3 7l3-1.5l-3-7l5.5 0z" fill="var(--ink)" stroke="var(--bg)" stroke-width="1.2" stroke-linejoin="round"/></g>
+     </svg>
+     <div class="tutcap" aria-hidden="true"><span class="c1">1. Search their username on Roblox</span><span class="c2">2. Open their profile under People</span><span class="c3">3. The number in the link is their user ID</span><span class="c4">4. Paste just that number into the box</span></div>
+     <div class="tutdots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
     <ol>
-     <li>Open Discord and tap your profile picture to open <b>User Settings</b>.</li>
-     <li>Tap <b>Advanced</b> and turn on <b>Developer Mode</b>.</li>
-     <li>Go back and tap your profile picture again, then tap the <b>...</b> menu and choose <b>Copy User ID</b>.</li>
-     <li>Paste it in the box above. It is a long number, 17 to 20 digits.</li>
+     <li>On Roblox, search the person's username, then open the <b>People</b> results and tap their profile.</li>
+     <li>In the app, tap <b>...</b> then <b>Share</b> and copy the link. On a computer, look at the link in the address bar.</li>
+     <li>The link looks like <b>roblox.com/users/123456789/profile</b>. The number in the middle is the user ID.</li>
+     <li>Paste only that number in the box.</li>
     </ol>
    </details>
+   <label for="dId">Your Discord user ID</label>
+   <input class="txt" id="dId" inputmode="numeric" autocomplete="off" maxlength="20">
+   <details class="help"><summary>How do I find my Discord user ID?</summary>
+   <div class="seg" role="group" aria-label="Which device are you on?"><button type="button" data-os="m" aria-pressed="true">Phone</button><button type="button" data-os="p" aria-pressed="false">Computer</button></div>
+   <div class="tutwrap" data-os="m">
+    <div class="tut tutM">
+     <svg viewBox="0 0 320 190" role="img" aria-label="Animated guide for the Discord phone app: tap your name at the bottom left, tap Settings, tap Advanced, turn on Developer Mode, then in any chat tap your own profile picture, tap the three dots, Copy User Info, Copy User ID, and paste the number into the box.">
+      <rect x="1" y="1" width="318" height="188" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+      <g class="ds1"><rect x="14" y="12" width="292" height="166" rx="10" fill="#2b2d31"/><rect x="26" y="24" width="268" height="18" rx="6" fill="#313338"/><text x="38" y="37" font-size="9" fill="#949ba4">#</text><rect x="50" y="30" width="90" height="6" rx="3" fill="#949ba4" opacity=".6"/><rect x="26" y="48" width="268" height="18" rx="6" fill="#313338"/><text x="38" y="61" font-size="9" fill="#949ba4">#</text><rect x="50" y="54" width="120" height="6" rx="3" fill="#949ba4" opacity=".6"/><rect x="26" y="72" width="268" height="18" rx="6" fill="#313338"/><text x="38" y="85" font-size="9" fill="#949ba4">#</text><rect x="50" y="78" width="70" height="6" rx="3" fill="#949ba4" opacity=".6"/><rect x="26" y="96" width="268" height="18" rx="6" fill="#313338"/><text x="38" y="109" font-size="9" fill="#949ba4">#</text><rect x="50" y="102" width="100" height="6" rx="3" fill="#949ba4" opacity=".6"/><path d="M14 138h292v30a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#232428"/><circle cx="38" cy="158" r="11" fill="#5865f2" opacity="0.95"/><circle cx="38" cy="156.35" r="3.52" fill="#fff" opacity=".85"/><path d="M31.4 164.82a6.6 5.5 0 0 1 13.2 0z" fill="#fff" opacity=".85"/><text x="56" y="156" font-size="10" fill="#dbdee1" font-weight="700">lucid</text><text x="56" y="167" font-size="7.5" fill="#949ba4">lucidsugc</text><circle cx="280" cy="158" r="7" fill="#949ba4" opacity=".55"/><rect class="r1" x="24" y="144" width="128" height="28" rx="8" fill="none" stroke="var(--accent)" stroke-width="2.2"/></g>
+      <g class="ds2"><path d="M24 12h272a10 10 0 0 1 10 10V178a10 10 0 0 1-10 10z" fill="none"/><rect x="14" y="12" width="292" height="166" rx="10" fill="#2b2d31"/><path d="M14 22a10 10 0 0 1 10-10h272a10 10 0 0 1 10 10v46H14z" fill="#4a8fe0"/><circle cx="46" cy="76" r="20" fill="#5865f2" opacity="0.95"/><circle cx="46" cy="73" r="6.4" fill="#fff" opacity=".85"/><path d="M34 88.4a12 10 0 0 1 24 0z" fill="#fff" opacity=".85"/><text x="30" y="112" font-size="13" fill="#dbdee1" font-weight="700">lucid</text><text x="30" y="124" font-size="8" fill="#949ba4">lucidsugc</text><rect x="26" y="130" width="268" height="14" rx="5" fill="#5865f2"/><text x="160" y="140.5" font-size="8" fill="#fff" font-weight="700" text-anchor="middle">Edit Profile</text><path d="M14 148h292v20a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#232428"/><circle cx="64" cy="157" r="4.5" fill="#dbdee1" opacity=".7"/><text x="64" y="171" font-size="7" fill="#949ba4" text-anchor="middle">Quests</text><circle cx="138" cy="157" r="4.5" fill="#dbdee1" opacity=".7"/><text x="138" y="171" font-size="7" fill="#949ba4" text-anchor="middle">Shop</text><circle cx="212" cy="157" r="4.5" fill="#dbdee1" opacity=".7"/><text x="212" y="171" font-size="7" fill="#949ba4" text-anchor="middle">Nitro</text><circle cx="268" cy="157" r="4.5" fill="#dbdee1" opacity=".7"/><text x="268" y="171" font-size="7" fill="#949ba4" text-anchor="middle">Settings</text><rect class="r2" x="238" y="148" width="60" height="30" rx="8" fill="none" stroke="var(--accent)" stroke-width="2.2"/></g>
+      <g class="ds3"><rect x="14" y="12" width="292" height="166" rx="10" fill="#2b2d31"/><text x="28" y="30" font-size="10" fill="#949ba4" font-weight="700">APP SETTINGS</text><rect x="22" y="38" width="276" height="26" rx="6" fill="#313338"/><text x="34" y="55" font-size="11" fill="#dbdee1">Appearance</text><rect x="22" y="68" width="276" height="26" rx="6" fill="#313338"/><text x="34" y="85" font-size="11" fill="#dbdee1">Accessibility</text><rect x="22" y="98" width="276" height="26" rx="6" fill="#313338"/><text x="34" y="115" font-size="11" fill="#dbdee1">Advanced</text><rect class="r3" x="22" y="98" width="276" height="26" rx="6" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="160" y="150" font-size="9" fill="#949ba4" text-anchor="middle">(scroll down to find it)</text></g>
+      <g class="ds4"><rect x="14" y="12" width="292" height="166" rx="10" fill="#2b2d31"/><text x="28" y="30" font-size="10" fill="#949ba4" font-weight="700">ADVANCED</text><rect x="22" y="48" width="276" height="64" rx="8" fill="#313338"/><text x="34" y="74" font-size="12" fill="#dbdee1" font-weight="700">Developer Mode</text><text x="34" y="92" font-size="9" fill="#949ba4">Lets you copy IDs</text><rect x="248" y="71" width="36" height="20" rx="10" fill="#747f8d"/><rect class="mTrk" x="248" y="71" width="36" height="20" rx="10" fill="#23a55a"/><circle class="mKnb" cx="258" cy="81" r="7" fill="#fff"/></g>
+      <g class="ds5"><rect x="14" y="12" width="292" height="166" rx="10" fill="#2b2d31"/><text x="28" y="30" font-size="11" fill="#dbdee1" font-weight="700">&#8249;  kkkk</text><circle cx="38" cy="58" r="10" fill="#7a7f87" opacity="0.9"/><circle cx="38" cy="56.5" r="3.2" fill="#fff" opacity=".85"/><path d="M32 64.2a6 5 0 0 1 12 0z" fill="#fff" opacity=".85"/><rect x="56" y="50" width="70" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="56" y="62" width="150" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="38" cy="98" r="10" fill="#5865f2" opacity="0.95"/><circle cx="38" cy="96.5" r="3.2" fill="#fff" opacity=".85"/><path d="M32 104.2a6 5 0 0 1 12 0z" fill="#fff" opacity=".85"/><rect x="56" y="90" width="50" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="56" y="102" width="110" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="38" cy="138" r="10" fill="#7a7f87" opacity="0.9"/><circle cx="38" cy="136.5" r="3.2" fill="#fff" opacity=".85"/><path d="M32 144.2a6 5 0 0 1 12 0z" fill="#fff" opacity=".85"/><rect x="56" y="130" width="60" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="56" y="142" width="130" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle class="r5" cx="38" cy="98" r="15" fill="none" stroke="var(--accent)" stroke-width="2.4"/></g>
+      <g class="ds6"><rect x="14" y="12" width="292" height="166" rx="10" fill="#2b2d31"/><path d="M14 22a10 10 0 0 1 10-10h272a10 10 0 0 1 10 10v50H14z" fill="#4a8fe0"/><circle cx="46" cy="80" r="20" fill="#5865f2" opacity="0.95"/><circle cx="46" cy="77" r="6.4" fill="#fff" opacity=".85"/><path d="M34 92.4a12 10 0 0 1 24 0z" fill="#fff" opacity=".85"/><text x="30" y="118" font-size="13" fill="#dbdee1" font-weight="700">lucid</text><text x="30" y="130" font-size="8" fill="#949ba4">lucidsugc</text><circle cx="284" cy="30" r="11" fill="#232428"/><circle cx="278" cy="30" r="1.8" fill="#dbdee1"/><circle cx="284" cy="30" r="1.8" fill="#dbdee1"/><circle cx="290" cy="30" r="1.8" fill="#dbdee1"/><g class="mMenu"><rect x="196" y="44" width="100" height="50" rx="8" fill="#1e1f22" stroke="#3f4147"/><text x="208" y="64" font-size="9.5" fill="#dbdee1" font-weight="700">Copy User Info</text><text x="208" y="84" font-size="9.5" fill="#dbdee1">Apps</text><rect class="r6" x="200" y="50" width="92" height="20" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.2"/></g></g>
+      <g class="ds7"><rect x="14" y="12" width="292" height="166" rx="10" fill="#2b2d31"/><rect x="14" y="12" width="292" height="166" rx="10" fill="#000" opacity=".25"/><path d="M14 56a10 10 0 0 1 10-10h272a10 10 0 0 1 10 10v112a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#1e1f22"/><text x="160" y="70" font-size="11" fill="#dbdee1" font-weight="700" text-anchor="middle">Copy User Info</text><rect x="26" y="80" width="268" height="24" rx="6" fill="#313338"/><text x="38" y="96" font-size="10" fill="#dbdee1">Copy Username</text><rect x="26" y="108" width="268" height="24" rx="6" fill="#313338"/><text x="38" y="124" font-size="10" fill="#dbdee1" font-weight="700">Copy User ID</text><rect class="r7" x="26" y="108" width="268" height="24" rx="6" fill="none" stroke="var(--accent)" stroke-width="2.2"/><rect x="26" y="136" width="268" height="24" rx="6" fill="#313338"/><text x="38" y="152" font-size="10" fill="#dbdee1">Copy Avatar Image Link</text><g class="mToast"><rect x="112" y="18" width="96" height="22" rx="11" fill="#23a55a"/><text x="160" y="33" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">Copied ID</text></g></g>
+      <g class="ds8"><text x="30" y="70" font-size="9.5" fill="var(--muted)">Your Discord user ID</text><rect x="30" y="76" width="260" height="30" rx="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/><text class="tf" x="40" y="96" font-size="11.5" font-weight="700" fill="var(--ink)" textLength="134" lengthAdjust="spacingAndGlyphs">123456789012345678</text><rect class="mCov" x="38" y="81" width="140" height="20" fill="var(--bg)"/><text x="160" y="138" text-anchor="middle" font-size="9.5" fill="var(--muted)">Only the number: 17 to 20 digits.</text></g>
+      <g class="cur"><path d="M0 0l0 15l4-4l3 7l3-1.5l-3-7l5.5 0z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></g>
+     </svg>
+     <div class="tutcap" aria-hidden="true"><span class="c1">1. Tap your name at the bottom left</span><span class="c2">2. Tap Settings at the bottom</span><span class="c3">3. Scroll down and tap Advanced</span><span class="c4">4. Turn on Developer Mode</span><span class="c5">5. In any chat, tap your own profile picture</span><span class="c6">6. Tap ... then Copy User Info</span><span class="c7">7. Tap Copy User ID</span><span class="c8">8. Paste the number in the box</span></div>
+     <div class="tutdots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+    <ol>
+     <li>Open Discord and tap your name at the bottom left to open your profile.</li>
+     <li>Tap <b>Settings</b> at the bottom, scroll down, tap <b>Advanced</b>, and turn on <b>Developer Mode</b>.</li>
+     <li>Go back and open any chat (a server channel or a DM). Tap your own profile picture next to one of your messages. If you haven't sent a message there, use a chat where you have.</li>
+     <li>Tap the <b>...</b> at the top right of your profile, tap <b>Copy User Info</b>, then tap <b>Copy User ID</b>.</li>
+     <li>Paste it in the box above. It is a long number, 17 to 20 digits.</li>
+    </ol>
+   </div>
+   <div class="tutwrap" data-os="p" hidden>
+    <div class="tut tutP">
+     <svg viewBox="0 0 320 190" role="img" aria-label="Animated guide for the Discord computer app: click the gear next to your name, scroll the menu down and click Developer, turn on Developer Mode, then click your name at the bottom left, click Copy User ID, and paste the number into the box.">
+      <rect x="1" y="1" width="318" height="188" rx="12" fill="var(--bg)" stroke="var(--line)"/>
+      <g class="ds1"><rect x="14" y="12" width="292" height="166" rx="10" fill="#313338"/><path d="M24 12h108v166H24a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10z" fill="#2b2d31"/><text x="22" y="31" font-size="8" fill="#949ba4">#</text><rect x="32" y="26" width="60" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="49" font-size="8" fill="#949ba4">#</text><rect x="32" y="44" width="80" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="67" font-size="8" fill="#949ba4">#</text><rect x="32" y="62" width="50" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="85" font-size="8" fill="#949ba4">#</text><rect x="32" y="80" width="70" height="6" rx="3" fill="#949ba4" opacity=".6"/><path d="M14 144h118v24a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#232428"/><circle cx="30" cy="161" r="9" fill="#5865f2" opacity="0.95"/><circle cx="30" cy="159.65" r="2.88" fill="#fff" opacity=".85"/><path d="M24.6 166.58a5.4 4.5 0 0 1 10.8 0z" fill="#fff" opacity=".85"/><text x="44" y="159" font-size="8.5" fill="#dbdee1" font-weight="700">lucid</text><text x="44" y="169" font-size="6.5" fill="#949ba4">lucidsugc</text><circle cx="92" cy="161" r="4" fill="#949ba4" opacity=".6"/><circle cx="104" cy="161" r="4" fill="#949ba4" opacity=".6"/><circle cx="118" cy="161" r="5.2" fill="none" stroke="#dbdee1" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="118" cy="161" r="3.22" fill="#232428" stroke="#dbdee1" stroke-width="1.5"/><circle cx="148" cy="36" r="8" fill="#7a7f87" opacity="0.9"/><circle cx="148" cy="34.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 40.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="30" width="70" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="42" width="120" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="148" cy="70" r="8" fill="#5865f2" opacity="0.9"/><circle cx="148" cy="68.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 74.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="64" width="50" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="76" width="90" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="148" cy="104" r="8" fill="#7a7f87" opacity="0.9"/><circle cx="148" cy="102.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 108.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="98" width="80" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="110" width="100" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle class="r1" cx="118" cy="161" r="11" fill="none" stroke="var(--accent)" stroke-width="2.4"/></g>
+      <g class="ds2"><rect x="14" y="12" width="292" height="166" rx="10" fill="#313338"/><path d="M24 12h112v166H24a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10z" fill="#2b2d31"/><text x="24" y="30" font-size="9.5" fill="#dbdee1">Accessibility</text><text x="24" y="52" font-size="7.5" fill="#949ba4" font-weight="700">GAMES &amp; APPS</text><text x="24" y="68" font-size="9.5" fill="#dbdee1">Registered Games</text><text x="24" y="84" font-size="9.5" fill="#dbdee1">Connected Apps</text><rect x="22" y="94" width="106" height="1" fill="#3f4147"/><rect x="18" y="100" width="114" height="20" rx="5" fill="#313338"/><text x="24" y="114" font-size="9.5" fill="#dbdee1">&lt;&gt; Developer</text><text x="24" y="140" font-size="9.5" fill="#f2757a">Log Out</text><rect class="r2" x="18" y="100" width="114" height="20" rx="5" fill="none" stroke="var(--accent)" stroke-width="2.2"/><text x="222" y="60" font-size="9" fill="#949ba4" text-anchor="middle">Developer is at the very</text><text x="222" y="73" font-size="9" fill="#949ba4" text-anchor="middle">bottom of the menu</text></g>
+      <g class="ds3"><rect x="14" y="12" width="292" height="166" rx="10" fill="#313338"/><path d="M24 12h112v166H24a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10z" fill="#2b2d31"/><text x="24" y="30" font-size="9.5" fill="#dbdee1">Accessibility</text><text x="24" y="52" font-size="7.5" fill="#949ba4" font-weight="700">GAMES &amp; APPS</text><text x="24" y="68" font-size="9.5" fill="#dbdee1">Registered Games</text><text x="24" y="84" font-size="9.5" fill="#dbdee1">Connected Apps</text><rect x="22" y="94" width="106" height="1" fill="#3f4147"/><rect x="18" y="100" width="114" height="20" rx="5" fill="#404249"/><text x="24" y="114" font-size="9.5" fill="#dbdee1" font-weight="700">&lt;&gt; Developer</text><text x="24" y="140" font-size="9.5" fill="#f2757a">Log Out</text><text x="150" y="32" font-size="12" fill="#dbdee1" font-weight="700">Developer</text><rect x="148" y="48" width="150" height="64" rx="8" fill="#2b2d31"/><text x="158" y="72" font-size="11" fill="#dbdee1" font-weight="700">Developer Mode</text><text x="158" y="88" font-size="8" fill="#949ba4">Lets you copy IDs</text><rect x="256" y="66" width="34" height="18" rx="9" fill="#747f8d"/><rect class="pTrk" x="256" y="66" width="34" height="18" rx="9" fill="#23a55a"/><circle class="pKnb" cx="265" cy="75" r="6.5" fill="#fff"/></g>
+      <g class="ds4"><rect x="14" y="12" width="292" height="166" rx="10" fill="#313338"/><path d="M24 12h108v166H24a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10z" fill="#2b2d31"/><text x="22" y="31" font-size="8" fill="#949ba4">#</text><rect x="32" y="26" width="60" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="49" font-size="8" fill="#949ba4">#</text><rect x="32" y="44" width="80" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="67" font-size="8" fill="#949ba4">#</text><rect x="32" y="62" width="50" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="85" font-size="8" fill="#949ba4">#</text><rect x="32" y="80" width="70" height="6" rx="3" fill="#949ba4" opacity=".6"/><path d="M14 144h118v24a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#232428"/><circle cx="30" cy="161" r="9" fill="#5865f2" opacity="0.95"/><circle cx="30" cy="159.65" r="2.88" fill="#fff" opacity=".85"/><path d="M24.6 166.58a5.4 4.5 0 0 1 10.8 0z" fill="#fff" opacity=".85"/><text x="44" y="159" font-size="8.5" fill="#dbdee1" font-weight="700">lucid</text><text x="44" y="169" font-size="6.5" fill="#949ba4">lucidsugc</text><circle cx="92" cy="161" r="4" fill="#949ba4" opacity=".6"/><circle cx="104" cy="161" r="4" fill="#949ba4" opacity=".6"/><circle cx="118" cy="161" r="5.2" fill="none" stroke="#dbdee1" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="118" cy="161" r="3.22" fill="#232428" stroke="#dbdee1" stroke-width="1.5"/><circle cx="148" cy="36" r="8" fill="#7a7f87" opacity="0.9"/><circle cx="148" cy="34.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 40.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="30" width="70" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="42" width="120" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="148" cy="70" r="8" fill="#5865f2" opacity="0.9"/><circle cx="148" cy="68.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 74.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="64" width="50" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="76" width="90" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="148" cy="104" r="8" fill="#7a7f87" opacity="0.9"/><circle cx="148" cy="102.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 108.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="98" width="80" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="110" width="100" height="6" rx="3" fill="#949ba4" opacity=".5"/><rect class="r4" x="16" y="146" width="112" height="30" rx="8" fill="none" stroke="var(--accent)" stroke-width="2.2"/><g class="pPop"><rect x="20" y="20" width="108" height="122" rx="8" fill="#232428" stroke="#3f4147"/><path d="M20 28a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v22H20z" fill="#4a8fe0"/><circle cx="40" cy="54" r="10" fill="#5865f2" opacity="0.95"/><circle cx="40" cy="52.5" r="3.2" fill="#fff" opacity=".85"/><path d="M34 60.2a6 5 0 0 1 12 0z" fill="#fff" opacity=".85"/><text x="28" y="80" font-size="10" fill="#dbdee1" font-weight="700">lucid</text><text x="28" y="90" font-size="7" fill="#949ba4">lucidsugc</text><rect x="26" y="98" width="96" height="14" rx="4" fill="#313338"/><text x="32" y="108" font-size="7.5" fill="#dbdee1">Edit Profile</text><rect x="26" y="118" width="96" height="16" rx="4" fill="#313338"/><text x="32" y="129" font-size="8" fill="#dbdee1" font-weight="700">Copy User ID</text></g></g>
+      <g class="ds5"><rect x="14" y="12" width="292" height="166" rx="10" fill="#313338"/><path d="M24 12h108v166H24a10 10 0 0 1-10-10V22a10 10 0 0 1 10-10z" fill="#2b2d31"/><text x="22" y="31" font-size="8" fill="#949ba4">#</text><rect x="32" y="26" width="60" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="49" font-size="8" fill="#949ba4">#</text><rect x="32" y="44" width="80" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="67" font-size="8" fill="#949ba4">#</text><rect x="32" y="62" width="50" height="6" rx="3" fill="#949ba4" opacity=".6"/><text x="22" y="85" font-size="8" fill="#949ba4">#</text><rect x="32" y="80" width="70" height="6" rx="3" fill="#949ba4" opacity=".6"/><path d="M14 144h118v24a10 10 0 0 1-10 10H24a10 10 0 0 1-10-10z" fill="#232428"/><circle cx="30" cy="161" r="9" fill="#5865f2" opacity="0.95"/><circle cx="30" cy="159.65" r="2.88" fill="#fff" opacity=".85"/><path d="M24.6 166.58a5.4 4.5 0 0 1 10.8 0z" fill="#fff" opacity=".85"/><text x="44" y="159" font-size="8.5" fill="#dbdee1" font-weight="700">lucid</text><text x="44" y="169" font-size="6.5" fill="#949ba4">lucidsugc</text><circle cx="92" cy="161" r="4" fill="#949ba4" opacity=".6"/><circle cx="104" cy="161" r="4" fill="#949ba4" opacity=".6"/><circle cx="118" cy="161" r="5.2" fill="none" stroke="#dbdee1" stroke-width="2.2" stroke-dasharray="3 3"/><circle cx="118" cy="161" r="3.22" fill="#232428" stroke="#dbdee1" stroke-width="1.5"/><circle cx="148" cy="36" r="8" fill="#7a7f87" opacity="0.9"/><circle cx="148" cy="34.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 40.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="30" width="70" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="42" width="120" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="148" cy="70" r="8" fill="#5865f2" opacity="0.9"/><circle cx="148" cy="68.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 74.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="64" width="50" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="76" width="90" height="6" rx="3" fill="#949ba4" opacity=".5"/><circle cx="148" cy="104" r="8" fill="#7a7f87" opacity="0.9"/><circle cx="148" cy="102.8" r="2.56" fill="#fff" opacity=".85"/><path d="M143.2 108.96a4.8 4 0 0 1 9.6 0z" fill="#fff" opacity=".85"/><rect x="164" y="98" width="80" height="8" rx="4" fill="#dbdee1" opacity=".85"/><rect x="164" y="110" width="100" height="6" rx="3" fill="#949ba4" opacity=".5"/><g><rect x="20" y="20" width="108" height="122" rx="8" fill="#232428" stroke="#3f4147"/><path d="M20 28a8 8 0 0 1 8-8h92a8 8 0 0 1 8 8v22H20z" fill="#4a8fe0"/><circle cx="40" cy="54" r="10" fill="#5865f2" opacity="0.95"/><circle cx="40" cy="52.5" r="3.2" fill="#fff" opacity=".85"/><path d="M34 60.2a6 5 0 0 1 12 0z" fill="#fff" opacity=".85"/><text x="28" y="80" font-size="10" fill="#dbdee1" font-weight="700">lucid</text><text x="28" y="90" font-size="7" fill="#949ba4">lucidsugc</text><rect x="26" y="98" width="96" height="14" rx="4" fill="#313338"/><text x="32" y="108" font-size="7.5" fill="#dbdee1">Edit Profile</text><rect x="26" y="118" width="96" height="16" rx="4" fill="#313338"/><text x="32" y="129" font-size="8" fill="#dbdee1" font-weight="700">Copy User ID</text><rect class="r5" x="26" y="118" width="96" height="16" rx="4" fill="none" stroke="var(--accent)" stroke-width="2.2"/></g><g class="pToast"><rect x="190" y="20" width="96" height="22" rx="11" fill="#23a55a"/><text x="238" y="35" font-size="10" fill="#fff" font-weight="700" text-anchor="middle">Copied ID</text></g></g>
+      <g class="ds6"><text x="30" y="70" font-size="9.5" fill="var(--muted)">Your Discord user ID</text><rect x="30" y="76" width="260" height="30" rx="9" fill="var(--bg)" stroke="var(--accent)" stroke-width="1.5"/><text class="tf" x="40" y="96" font-size="11.5" font-weight="700" fill="var(--ink)" textLength="134" lengthAdjust="spacingAndGlyphs">123456789012345678</text><rect class="pCov" x="38" y="81" width="140" height="20" fill="var(--bg)"/><text x="160" y="138" text-anchor="middle" font-size="9.5" fill="var(--muted)">Only the number: 17 to 20 digits.</text></g>
+      <g class="cur"><path d="M0 0l0 15l4-4l3 7l3-1.5l-3-7l5.5 0z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></g>
+     </svg>
+     <div class="tutcap" aria-hidden="true"><span class="c1">1. Click the gear next to your name (bottom left)</span><span class="c2">2. Scroll the menu down and click Developer</span><span class="c3">3. Turn on Developer Mode, then close Settings</span><span class="c4">4. Click your name at the bottom left</span><span class="c5">5. Click Copy User ID</span><span class="c6">6. Paste the number in the box</span></div>
+     <div class="tutdots" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+    </div>
+    <ol>
+     <li>Click the gear (<b>User Settings</b>) next to your name at the bottom left.</li>
+     <li>Scroll the left menu to the very bottom and click <b>Developer</b>, then turn on <b>Developer Mode</b> and close Settings.</li>
+     <li>Click your name or picture at the bottom left. <b>Copy User ID</b> is at the bottom of the box that opens.</li>
+     <li>Paste it in the box above. It is a long number, 17 to 20 digits.</li>
+    </ol>
+   </div>
+  </details>
    <label for="pay">Payment method</label>
    <select class="txt" id="pay"></select>
    <p class="detail" id="totalLine" style="min-height:0;margin-bottom:10px"></p>
-   <div class="notice rules"><strong>Before you order</strong>
-    <ul>
-     <li>Never resell Robux you buy here. If you are caught reselling, your payment will not be refunded.</li>
-     <li>Never dispute a charge with your bank or payment app.</li>
-     <li>You must be in all of the groups for at least 3 days to be eligible for payouts. If you are not eligible when you pay, DM @lucidsugc 3 days later and Lucid will pay you out. <button class="linkbtn" id="grpLink2" type="button">View groups</button></li>
-    </ul>
+   <div class="notice rules"><strong>Terms of sale</strong>
+    <ul id="termsList"></ul>
    </div>
-   <label class="agree"><input type="checkbox" id="agree"><span>I agree to these rules.</span></label>
+   <label class="agree"><input type="checkbox" id="agree"><span>I have read and agree to the terms above.</span></label>
    <input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
    <p class="err" id="err" role="alert"></p>
    <button class="cta" id="make" type="button">Continue to payment</button>
@@ -261,6 +520,9 @@ html.viridian th{color:var(--vir2)}
    <h2>Send your payment</h2>
    <p class="detail" id="payLine" style="min-height:0;margin-bottom:10px"></p>
    <p class="notice" id="payInfo" hidden></p>
+   <div class="notice" id="verBox" hidden></div>
+   <label for="payRef" id="payRefLab">Transaction ID or payment note</label>
+   <input class="txt" id="payRef" autocomplete="off" maxlength="200">
    <label for="shot">Screenshot of your payment</label>
    <input class="txt" id="shot" type="file" accept="image/*">
    <img id="shotPrev" alt="Payment screenshot preview" hidden style="max-height:220px;object-fit:contain;margin-bottom:10px">
@@ -276,7 +538,7 @@ html.viridian th{color:var(--vir2)}
    <ol class="steps">
     <li>Lucid has your order and payment screenshot and will message you on Discord ASAP. Keep your Order ID in case you need to reach out.</li>
     <li>Once your payout is complete, please vouch in the vouches channel of Lucid's Market on Discord.</li>
-    <li>If you were not eligible in the groups when you paid, DM @lucidsugc 3 days later and Lucid will pay you out.</li>
+    <li>If you joined the groups less than 3 days ago, DM @lucidsugc 3 days later and Lucid will pay you out.</li>
    </ol>
    <button class="cta" id="dl" type="button">Download image</button>
    <p class="note">If nothing downloads, press and hold the image to save it, or take a screenshot.</p>
@@ -342,6 +604,25 @@ html.viridian th{color:var(--vir2)}
   var rbx=$("rbx"),usd=$("usd"),detail=$("detail"),methodSel=$("method"),rows=$("rows"),
       ov=$("overlay"),stepForm=$("stepForm"),stepReceipt=$("stepReceipt"),userIn=$("user"),dId=$("dId"),
       payIn=$("pay"),agree=$("agree"),err=$("err"),img=$("receipt"),make=$("make");
+
+  // The terms shown to the buyer. This must match the Worker's TERMS_LINES word for word (the Worker refuses the order if not).
+  var TERMS_VERSION="2026-12-13",TERMS_LINES=[
+    "Robux is a digital good. Nothing is shipped. It is delivered as a Roblox group payout to the Roblox user ID I entered.",
+    "All sales are final. There are no refunds once the Robux has been delivered.",
+    "The Roblox user ID and Discord ID I entered belong to me, and I am responsible for entering them correctly.",
+    "I must be in all of the required groups for at least 3 days to be eligible for a payout. If I joined recently, Lucid will pay me out once the 3 days have passed.",
+    "When my order is processed, I will receive a delivery message on Discord.",
+    "I will not resell Robux bought here.",
+    "I will not dispute, reverse or charge back this payment after the Robux has been delivered."
+  ];
+  (function(){
+    var ul=$("termsList");
+    TERMS_LINES.forEach(function(t,n){
+      var li=document.createElement("li");li.appendChild(document.createTextNode(t));
+      if(n===3){li.appendChild(document.createTextNode(" "));var b=document.createElement("button");b.className="linkbtn";b.id="grpLink2";b.type="button";b.textContent="View groups";li.appendChild(b)}
+      ul.appendChild(li);
+    });
+  })();
 
   function parse(v){var n=parseFloat(String(v).replace(/[^0-9.]/g,""));return isFinite(n)&&n>=0?n:NaN}
   function money(c){return (c/100).toLocaleString("en-US",{style:"currency",currency:"USD"})}
@@ -444,7 +725,11 @@ html.viridian th{color:var(--vir2)}
   function openCheckout(){
     if(!currentOrder()){rbx.focus();return}
     err.textContent="";payIn.value=method;stepForm.hidden=false;stepPay.hidden=true;stepReceipt.hidden=true;
-    refreshCheckout();ov.hidden=false;userIn.focus();
+    refreshCheckout();
+    if(splitMode)setSplit(false);
+    var sv=loadBuyer();
+    if(sv&&!userIn.value&&!dId.value){userIn.value=sv.r;dId.value=sv.d;$("welcome").hidden=false}
+    ov.hidden=false;(userIn.value?agree:userIn).focus();
   }
   function closeCheckout(){ov.hidden=true;$("checkout").focus()}
   function setMethod(m){
@@ -454,8 +739,11 @@ html.viridian th{color:var(--vir2)}
 
   function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
   var F='"Trebuchet MS","Segoe UI",system-ui,sans-serif',GOLD="#d8b96d",IVORY="#f3eddc",MUTE="#a3b5aa";
-  function drawReceipt(o,u,pay,id){
-    var tot=totalFor(o.p,pay),dy=o.g>o.r?44:0,W=900,H=940+dy,c=document.createElement("canvas");c.width=W;c.height=H;
+  function etNow(){
+    try{return new Date().toLocaleString("en-US",{timeZone:"America/New_York",year:"numeric",month:"short",day:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"})}catch(e){return new Date().toLocaleString()}
+  }
+  function drawReceipt(o,people,pay,id,when){
+    var tot=totalFor(o.p,pay),dy=o.g>o.r?44:0,multi=people.length>1,ex=multi?(people.length-1)*54-8:0,W=900,H=940+dy+ex,c=document.createElement("canvas");c.width=W;c.height=H;
     var x=c.getContext("2d"),L=90,MW=W-2*L;
     function t(s,y,px,wt,col){var p=px;x.font=wt+" "+p+"px "+F;while(x.measureText(s).width>MW&&p>16){p-=2;x.font=wt+" "+p+"px "+F}x.fillStyle=col;x.fillText(s,L,y)}
     function ln(y){x.fillStyle="rgba(216,185,109,.35)";x.fillRect(L,y,MW,1.5)}
@@ -466,7 +754,7 @@ html.viridian th{color:var(--vir2)}
     for(var k=0;k<8;k++){var a=k*Math.PI/4-Math.PI/2,rad=k%2?4:17,px2=W-L-14+rad*Math.cos(a),py2=118+rad*Math.sin(a);if(k)x.lineTo(px2,py2);else x.moveTo(px2,py2)}
     x.closePath();x.fill();
     t("Order summary",130,46,"700",GOLD);
-    t("Order "+id+" - "+new Date().toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short"}),175,26,"400",MUTE);
+    t("Order "+id+" - "+(when||etNow()),175,when&&when.length>26?22:26,"400",MUTE);
     ln(215);
     t(money(tot),340,118,"700",IVORY);
     if(dy){
@@ -479,10 +767,15 @@ html.viridian th{color:var(--vir2)}
     t("at "+rateText(o.t),452+dy,32,"400",MUTE);
     t(feeOn(pay)?"Includes "+feeP(pay)+" fee: "+money(o.p)+" + "+money(tot-o.p):"No fee with Zelle",500+dy,28,"400",MUTE);
     ln(540+dy);
-    t("Roblox username",605+dy,26,"400",MUTE);
-    t(u,665+dy,56,"700",IVORY);
-    t("Payment method",755+dy,26,"400",MUTE);
-    t(pay,815+dy,56,"700",IVORY);
+    if(!multi){
+      t("Roblox username",605+dy,26,"400",MUTE);
+      t(people[0].name,665+dy,56,"700",IVORY);
+    }else{
+      t("Paying out to",605+dy,26,"400",MUTE);
+      people.forEach(function(p,n){t(p.name+" - "+num(p.robux)+" Robux",662+dy+n*54,36,"700",IVORY)});
+    }
+    t("Payment method",755+dy+ex,26,"400",MUTE);
+    t(pay,815+dy+ex,56,"700",IVORY);
     return c.toDataURL("image/png");
   }
   function star5(x,cx,cy,R){x.beginPath();for(var k=0;k<10;k++){var a=k*Math.PI/5-Math.PI/2,rad=k%2?R*0.45:R,px=cx+rad*Math.cos(a),py=cy+rad*Math.sin(a);if(k)x.lineTo(px,py);else x.moveTo(px,py)}x.closePath();x.fill()}
@@ -490,32 +783,159 @@ html.viridian th{color:var(--vir2)}
     try{var a=document.createElement("a");a.href=src;a.download=name;document.body.appendChild(a);a.click();a.remove()}catch(e){}
   }
 
-  var NAME=/^[A-Za-z0-9_]{3,20}$/,DID=/^\d{17,20}$/,lastId="";
-  function fail(msg,el){err.textContent=msg;el.focus()}
-  function showReceipt(id,u,dn){
-    img.src=drawReceipt(order,u,method,id);lastId=id;
+  var RID=/^[1-9]\d{0,11}$/,DID=/^\d{17,20}$/,lastId="",MAXP=5,verified=null,splitMode=false,amtEdited=false;
+  function fail(msg,el){err.textContent=msg;if(el&&el.focus)el.focus()}
+  function showReceipt(id,people,dn,when){
+    img.src=drawReceipt(order,people,method,id,when);lastId=id;
     $("orderLine").textContent="Order ID: "+id+(dn?" (Discord: "+dn+")":"");
-    lastUser=u;stepForm.hidden=true;stepReceipt.hidden=false;
+    lastUser=people[0].name;stepForm.hidden=true;stepReceipt.hidden=false;
   }
   var PAY_NAME={Zelle:"LUCIDSUGC DESIGNS, LLC",Venmo:"LUCIDSUGC Designs, LLC",PayPal:"Lucidsugc Designs LLC"};
   var PAY_INFO={Zelle:"4046948137",Venmo:"@lucidsugc",PayPal:"@lucidsugcllc",Crypto:"see the #crypto-wallets channel in Lucid's Market on Discord"};
-  var stepPay=$("stepPay"),shotIn=$("shot"),shotPrev=$("shotPrev"),placeBtn=$("place"),err2=$("err2"),shotBlob=null,pend=null;
+  var REF_HINT={Zelle:"Your Zelle confirmation number",Venmo:"Venmo transaction ID, or the note you wrote",PayPal:"PayPal transaction ID, or the note you wrote",Crypto:"The transaction hash (TXID)"};
+  var stepPay=$("stepPay"),shotIn=$("shot"),shotPrev=$("shotPrev"),placeBtn=$("place"),err2=$("err2"),payRef=$("payRef"),shotBlob=null,pend=null;
   function fail2(m){err2.textContent=m}
+  function updPlace(){placeBtn.disabled=!(shotBlob&&payRef.value.trim().length>=3)}
+
+  // ---- who the Robux is for ----
+  var recipsEl=$("recips"),splitInfo=$("splitInfo");
+  function rowEls(){return Array.prototype.slice.call(recipsEl.querySelectorAll(".rrow"))}
+  function rowId(r){return r.querySelector("input:not(.ramtin)").value.trim()}
+  function rowAmt(r){return parseInt(r.querySelector(".ramtin").value.replace(/[^0-9]/g,""),10)||0}
+  function total(){return order?order.g:0}
+  function addRow(){
+    var r=document.createElement("div");r.className="rrow";
+    r.innerHTML='<div class="rcol"><label>Roblox user ID</label><input class="txt" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="e.g. 123456789"></div>'+
+      '<div class="rcol ramt"><label>Robux</label><input class="txt ramtin" inputmode="numeric" autocomplete="off" maxlength="9"></div>'+
+      '<button class="rx" type="button" aria-label="Remove this person">&times;</button>';
+    r.querySelector(".rx").addEventListener("click",function(){r.remove();afterRows()});
+    r.querySelector(".ramtin").addEventListener("input",function(){amtEdited=true;updSplit()});
+    recipsEl.appendChild(r);return r;
+  }
+  function evenSplit(){
+    var rs=rowEls(),n=rs.length,T=total(),base=Math.floor(T/n),rem=T-base*n;
+    rs.forEach(function(r,i){r.querySelector(".ramtin").value=base+(i<rem?1:0)});
+  }
+  function updSplit(){
+    if(!splitMode){splitInfo.hidden=true;return}
+    var T=total(),sum=rowEls().reduce(function(a,r){return a+rowAmt(r)},0),d=T-sum;
+    splitInfo.hidden=false;
+    splitInfo.className="splitinfo "+(d===0?"good":d<0?"bad":"");
+    splitInfo.textContent=d===0?"All "+num(T)+" Robux assigned.":"Assigned "+num(sum)+" of "+num(T)+" Robux ("+(d>0?num(d)+" left to assign":num(-d)+" too many")+").";
+  }
+  function afterRows(){
+    var n=rowEls().length;
+    $("addP").hidden=!splitMode||n>=MAXP;
+    if(!amtEdited)evenSplit();
+    updSplit();
+  }
+  function setSplit(on){
+    splitMode=on;amtEdited=false;
+    var rs=rowEls();
+    if(!on){rs.slice(1).forEach(function(r){r.remove()})}
+    rowEls().forEach(function(r){r.querySelector(".ramt").hidden=!on});
+    $("splitOn").hidden=on;$("addP").hidden=!on;$("evenP").hidden=!on;$("splitOff").hidden=!on;
+    if(on){rowEls()[0].querySelector(".ramtin").value=total();rowEls()[0].querySelector(".ramtin").oninput=function(){amtEdited=true;updSplit()}}
+    updSplit();
+  }
+  $("splitOn").addEventListener("click",function(){setSplit(true);addRow();rowEls().forEach(function(r){r.querySelector(".ramt").hidden=false});afterRows()});
+  $("addP").addEventListener("click",function(){addRow();afterRows();var rs=rowEls();rs[rs.length-1].querySelector("input").focus()});
+  $("evenP").addEventListener("click",function(){amtEdited=false;evenSplit();updSplit()});
+  $("splitOff").addEventListener("click",function(){setSplit(false)});
+
+  // Reads who gets what. Returns {list:[{id,robux}]} or {msg,el}.
+  function readRecips(){
+    var rs=rowEls(),list=[],seen={};
+    for(var i=0;i<rs.length;i++){
+      var id=rowId(rs[i]),el=rs[i].querySelector("input");
+      if(!RID.test(id))return{msg:"Enter the Roblox user ID as a number"+(rs.length>1?" (person "+(i+1)+")":"")+". The help under the box shows where to find it.",el:el};
+      if(seen[id])return{msg:"The same Roblox user ID is in the list twice. Combine them into one.",el:el};
+      seen[id]=1;
+      list.push({id:id,robux:splitMode?rowAmt(rs[i]):total()});
+    }
+    if(splitMode){
+      for(var j=0;j<list.length;j++)if(list[j].robux<1)return{msg:"Give each person at least 1 Robux (or remove them).",el:rs[j].querySelector(".ramtin")};
+      var sum=list.reduce(function(a,x){return a+x.robux},0);
+      if(sum!==total())return{msg:"The amounts need to add up to "+num(total())+" Robux. They add up to "+num(sum)+".",el:rs[0].querySelector(".ramtin")};
+    }
+    return{list:list};
+  }
+
+  // ---- messages for checks that fail ----
+  function checkMsg(j,ids){
+    var who=j.robloxId?" (ID "+j.robloxId+")":"";
+    switch(j&&j.error){
+      case "discord id":return "That Discord ID isn't a real Discord account. Check it and try again.";
+      case "discord member":return "That Discord account isn't in Lucid's Market yet. Join the server, then try again.";
+      case "roblox id":return "We couldn't find that Roblox user ID"+who+". Check the number and try again.";
+      case "roblox banned":return "The Roblox account"+who+" is banned, so it can't be paid out.";
+      case "roblox groups":return "The Roblox account"+who+" isn't in all of the required groups yet. Still missing: "+((j.missing||[]).join(", ")||"some groups")+". Join them (tap View groups below), then try again.";
+      case "verify":return "We couldn't check your accounts right now. Please try again in a minute.";
+      case "payref":return "Enter the transaction ID or the note you put on the payment.";
+      case "terms":return "Our terms were just updated. Please refresh the page and try again.";
+      case "split":return "The Robux amounts no longer add up. Go back and check them.";
+      case "price":return "Prices were just updated. Please refresh the page and try again.";
+      case "shot":return "That screenshot couldn't be used. Try a different one.";
+    }
+    return null;
+  }
+
+  // ---- remember a confirmed buyer on this device (the Worker still re-checks everything on every order) ----
+  var KEY="lm_buyer";
+  function saveBuyer(d,r){try{localStorage.setItem(KEY,JSON.stringify({d:d,r:r}))}catch(e){}}
+  function loadBuyer(){try{var v=JSON.parse(localStorage.getItem(KEY)||"null");return v&&DID.test(v.d||"")&&RID.test(v.r||"")?v:null}catch(e){return null}}
+  function clearBuyer(){try{localStorage.removeItem(KEY)}catch(e){}}
+  $("forget").addEventListener("click",function(){clearBuyer();userIn.value="";dId.value="";$("welcome").hidden=true;userIn.focus()});
+  // Phone / Computer switch for the Discord guide (starts on the device you are using).
+  (function(){
+    var btns=document.querySelectorAll(".seg button"),wraps=document.querySelectorAll(".tutwrap");
+    function pick(os){
+      for(var i=0;i<btns.length;i++)btns[i].setAttribute("aria-pressed",btns[i].getAttribute("data-os")===os?"true":"false");
+      for(var j=0;j<wraps.length;j++)wraps[j].hidden=wraps[j].getAttribute("data-os")!==os;
+    }
+    var mobile=false;try{mobile=(window.matchMedia&&matchMedia("(pointer:coarse)").matches)||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)}catch(e){}
+    pick(mobile?"m":"p");
+    for(var k=0;k<btns.length;k++)(function(b){b.addEventListener("click",function(){pick(b.getAttribute("data-os"))})})(btns[k]);
+  })();
+
   make.addEventListener("click",function(){
-    var u=userIn.value.trim(),di=dId.value.trim();
-    if(!NAME.test(u)){fail("Enter your Roblox username (3 to 20 letters, numbers or underscores).",userIn);return}
+    var di=dId.value.trim(),rr2=readRecips();
+    if(rr2.msg){fail(rr2.msg,rr2.el);return}
     if(!DID.test(di)){fail("Enter your Discord user ID (17 to 20 digits). The help under the box shows how to find it.",dId);return}
-    if(!agree.checked){fail("Please tick the box to agree to the rules.",agree);return}
+    if(!agree.checked){fail("Please tick the box to agree to the terms.",agree);return}
     if(!order){fail("Enter an amount first.",rbx);return}
     err.textContent="";
-    pend={u:u,di:di};
-    $("payLine").textContent="Send "+money(totalFor(order.p,method))+" with "+method+", then attach a screenshot of the payment below.";
-    var pi=$("payInfo"),inf=PAY_INFO[method];
-    if(inf){pi.textContent="Send to: "+inf+(PAY_NAME[method]?". The recipient name that shows up should be "+PAY_NAME[method]+".":".");pi.hidden=false}else pi.hidden=true;
-    shotIn.value="";shotBlob=null;shotPrev.hidden=true;placeBtn.disabled=true;placeBtn.textContent="Place order";err2.textContent="";
-    stepForm.hidden=true;stepPay.hidden=false;
+    var list=rr2.list;
+    function go(v){
+      verified=v;pend={di:di,list:list};
+      $("payLine").textContent="Send "+money(totalFor(order.p,method))+" with "+method+", then add the transaction ID and a screenshot of the payment below.";
+      var pi=$("payInfo"),inf=PAY_INFO[method];
+      if(inf){pi.textContent="Send to: "+inf+(PAY_NAME[method]?". The recipient name that shows up should be "+PAY_NAME[method]+".":".");pi.hidden=false}else pi.hidden=true;
+      var vb=$("verBox");vb.textContent="";
+      var h=document.createElement("strong");h.textContent="Accounts checked";vb.appendChild(h);
+      v.roblox.forEach(function(r){var d=document.createElement("div");d.textContent="Roblox: "+r.displayName+" (@"+r.username+"), ID "+r.id+(v.roblox.length>1?" - "+num(r.robux)+" Robux":"");vb.appendChild(d)});
+      var dd=document.createElement("div");dd.textContent="Discord: "+v.discord+" (in Lucid's Market)";vb.appendChild(dd);
+      var nt=document.createElement("div");nt.className="note";nt.style.margin="6px 0 0";nt.textContent="If this isn't right, press Back and fix it before you pay.";vb.appendChild(nt);
+      vb.hidden=false;
+      payRef.value="";payRef.placeholder=REF_HINT[method]||"";$("payRefLab").textContent="Transaction ID or payment note ("+(REF_HINT[method]||"").toLowerCase()+")";
+      shotIn.value="";shotBlob=null;shotPrev.hidden=true;placeBtn.disabled=true;placeBtn.textContent="Place order";err2.textContent="";
+      stepForm.hidden=true;stepPay.hidden=false;
+    }
+    if(PREVIEW){go({roblox:list.map(function(x){return{id:x.id,username:"PreviewUser",displayName:"Preview",robux:x.robux}}),discord:"pr****"});return}
+    if(!ORDER_API){fail("Ordering isn't switched on yet. Please DM @lucidsugc on Discord to order.");return}
+    // Check the accounts BEFORE anything is paid, so nobody pays and then gets blocked.
+    make.disabled=true;var old=make.textContent;make.textContent="Checking your accounts...";
+    fetch(ORDER_API.replace(/\/$/,"")+"/verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({robloxIds:list.map(function(x){return x.id}),discordId:di})})
+      .then(function(res){return res.json().catch(function(){return {}}).then(function(j){return {ok:res.ok&&j.ok,j:j}})})
+      .then(function(x){
+        make.disabled=false;make.textContent=old;
+        if(!x.ok){fail(checkMsg(x.j)||"We couldn't check your accounts. Please try again, or DM @lucidsugc on Discord.");return}
+        var rob=x.j.roblox.map(function(r){var m=list.filter(function(l){return l.id===r.id})[0];return{id:r.id,username:r.username,displayName:r.displayName,robux:m?m.robux:0}});
+        go({roblox:rob,discord:x.j.discord.name});
+      }).catch(function(){make.disabled=false;make.textContent=old;fail("We couldn't reach the server to check your accounts. Please try again.")});
   });
   $("payBack").addEventListener("click",function(){stepPay.hidden=true;stepForm.hidden=false});
+  payRef.addEventListener("input",updPlace);
   // Shrink the screenshot so uploads stay small and fast.
   function shrink(file,cb){
     var im=new Image(),url=URL.createObjectURL(file);
@@ -537,28 +957,36 @@ html.viridian th{color:var(--vir2)}
     shrink(f,function(b){
       if(!b||b.size<1){fail2("We couldn't read that image. Try another screenshot.");return}
       if(b.size>8*1024*1024){fail2("That image is too large. Try a smaller screenshot.");return}
-      shotBlob=b;shotPrev.src=URL.createObjectURL(b);shotPrev.hidden=false;placeBtn.disabled=false;
+      shotBlob=b;shotPrev.src=URL.createObjectURL(b);shotPrev.hidden=false;updPlace();
     });
   });
   placeBtn.addEventListener("click",function(){
-    if(!shotBlob||!pend){fail2("Attach a screenshot of your payment first.");return}
+    var ref=payRef.value.trim();
+    if(!pend){fail2("Something went wrong. Press Back and try again.");return}
+    if(ref.length<3){fail2("Enter the transaction ID or the note you put on the payment.");return}
+    if(!shotBlob){fail2("Attach a screenshot of your payment first.");return}
     err2.textContent="";
-    var u=pend.u,di=pend.di;
-    if(PREVIEW){showReceipt("PREVIEW",u);stepPay.hidden=true;return}
-    if(!ORDER_API){fail2("Ordering isn't switched on yet. Please DM @lucidsugc on Discord to order.");return}
+    var people=verified.roblox.map(function(r){return{name:r.username,robux:r.robux}});
+    if(PREVIEW){showReceipt("PREVIEW",people);stepPay.hidden=true;return}
     placeBtn.disabled=true;placeBtn.textContent="Placing order...";
     var fd=new FormData();
-    fd.append("order",JSON.stringify({robux:order.r,method:method,roblox:u,discordId:di,clientTotal:totalFor(order.p,method),website:$("hp").value}));
+    fd.append("order",JSON.stringify({robux:order.r,method:method,discordId:pend.di,payRef:ref,
+      recipients:pend.list.map(function(x){return{robloxId:x.id,robux:x.robux}}),
+      terms:{version:TERMS_VERSION,text:TERMS_LINES.join("\n"),agreedAt:new Date().toISOString()},
+      clientTotal:totalFor(order.p,method),website:$("hp").value}));
     fd.append("shot",shotBlob,"payment.jpg");
     fetch(ORDER_API.replace(/\/$/,"")+"/order",{method:"POST",body:fd}).then(function(res){
       return res.json().catch(function(){return {}}).then(function(j){return {status:res.status,ok:res.ok&&j.ok,j:j}});
     }).then(function(x){
-      if(x.ok){stepPay.hidden=true;showReceipt(x.j.orderId,u,x.j.discordName);return}
-      throw new Error(x.status===409?"price":(x.j&&x.j.error==="discord id")?"did":(x.j&&x.j.error==="shot")?"shot":"fail");
+      if(x.ok){
+        saveBuyer(pend.di,pend.list[0].id);
+        var ppl=(x.j.recipients||[]).map(function(r){return{name:r.username,robux:r.robux}});
+        stepPay.hidden=true;showReceipt(x.j.orderId,ppl.length?ppl:people,x.j.discordName,x.j.submittedAt);return;
+      }
+      var e=new Error("x");e.body=x.j;throw e;
     }).catch(function(e){
-      var m={price:"Prices were just updated. Please refresh the page and try again.",did:"That Discord ID doesn't match an account. Go back and check it.",shot:"That screenshot couldn't be used. Try a different one."};
-      fail2(m[e.message]||"We couldn't place your order. Please try again, or DM @lucidsugc on Discord.");
-      placeBtn.disabled=false;placeBtn.textContent="Place order";
+      fail2((e.body&&checkMsg(e.body))||"We couldn't place your order. Please try again, or DM @lucidsugc on Discord.");
+      placeBtn.disabled=false;placeBtn.textContent="Place order";updPlace();
     });
   });
   $("dl").addEventListener("click",function(){download(img.src,"order-"+lastId+".png")});
