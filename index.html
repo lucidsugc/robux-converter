@@ -523,7 +523,7 @@ html.viridian th{color:var(--vir2)}
    <p class="detail" id="payLine" style="min-height:0;margin-bottom:10px"></p>
    <p class="notice" id="payInfo" hidden></p>
    <div class="notice" id="verBox" hidden></div>
-   <label for="payRef" id="payRefLab">Transaction ID or payment note</label>
+   <label for="payRef" id="payRefLab">Payer name</label>
    <input class="txt" id="payRef" autocomplete="off" maxlength="200">
    <label for="shot">Screenshot of your payment</label>
    <input class="txt" id="shot" type="file" accept="image/*">
@@ -798,11 +798,11 @@ html.viridian th{color:var(--vir2)}
   var PAY_NAME={Zelle:"LUCIDSUGC DESIGNS, LLC",Venmo:"LUCIDSUGC Designs, LLC",PayPal:"Lucidsugc Designs LLC"};
   var PAY_INFO={Zelle:"4046948137",Venmo:"@lucidsugc",PayPal:"@lucidsugcllc",Crypto:"see the #crypto-wallets channel in Lucid's Market on Discord"};
   var REF_OPT={Zelle:1,Crypto:1};
-  var REF_HINT={Venmo:"Your Venmo username, like @name",PayPal:"The name or email on your PayPal"};
+  var REF_HINT={Venmo:"Name on your Venmo account",PayPal:"Name on your PayPal account"};
   var stepPay=$("stepPay"),shotIn=$("shot"),shotPrev=$("shotPrev"),placeBtn=$("place"),err2=$("err2"),payRef=$("payRef"),shotBlob=null,pend=null;
   function fail2(m,links){err2.textContent=m;if(links&&links.length){var w=document.createElement("div");links.forEach(function(g){var a=document.createElement("a");a.className="jg";a.href=g[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent="Join "+g[0];w.appendChild(a)});err2.appendChild(w)}}
   function refOk(){return REF_OPT[method]||payRef.value.trim().length>=3}
-  function updPlace(){placeBtn.disabled=!(shotBlob&&refOk())}
+  function updPlace(){if(shotBlob&&/screenshot/i.test(err2.textContent))err2.textContent="";if(refOk()&&/name on your/i.test(err2.textContent))err2.textContent=""}
 
   // ---- who the Robux is for ----
   var recipsEl=$("recips"),splitInfo=$("splitInfo");
@@ -915,7 +915,7 @@ html.viridian th{color:var(--vir2)}
     var list=rr2.list;
     function go(v){
       verified=v;pend={di:di,list:list};
-      $("payLine").textContent="Send "+money(totalFor(order.p,method))+" with "+method+", then "+(REF_OPT[method]?"add":"enter who is paying and add")+" a screenshot of the payment below.";
+      $("payLine").textContent="Send "+money(totalFor(order.p,method))+" with "+method+", then "+(REF_OPT[method]?"add":"enter the name on your account and add")+" a screenshot of the payment below.";
       var pi=$("payInfo"),inf=PAY_INFO[method];
       if(inf){pi.textContent="Send to: "+inf+(PAY_NAME[method]?". The recipient name that shows up should be "+PAY_NAME[method]+".":".");pi.hidden=false}else pi.hidden=true;
       var vb=$("verBox");vb.textContent="";
@@ -924,8 +924,8 @@ html.viridian th{color:var(--vir2)}
       var dd=document.createElement("div");dd.textContent="Discord: "+v.discord+" (in Lucid's Market)";vb.appendChild(dd);
       var nt=document.createElement("div");nt.className="note";nt.style.margin="6px 0 0";nt.textContent="If this isn't right, press Back and fix it before you pay.";vb.appendChild(nt);
       vb.hidden=false;
-      payRef.value="";payRef.placeholder=REF_HINT[method]||"";$("payRefLab").textContent="Who is paying?";$("payRefLab").hidden=payRef.hidden=!!REF_OPT[method];
-      shotIn.value="";shotBlob=null;shotPrev.hidden=true;placeBtn.disabled=true;placeBtn.textContent="Place order";err2.textContent="";
+      payRef.value="";payRef.placeholder=REF_HINT[method]||"";$("payRefLab").textContent="Payer name";$("payRefLab").hidden=payRef.hidden=!!REF_OPT[method];
+      shotIn.value="";shotBlob=null;shotPrev.hidden=true;placeBtn.disabled=false;placeBtn.textContent="Place order";err2.textContent="";
       stepForm.hidden=true;stepPay.hidden=false;
     }
     if(PREVIEW){go({roblox:list.map(function(x){return{id:x.id,username:"PreviewUser",displayName:"Preview",robux:x.robux}}),discord:"pr****"});return}
@@ -957,7 +957,7 @@ html.viridian th{color:var(--vir2)}
     im.src=url;
   }
   shotIn.addEventListener("change",function(){
-    shotBlob=null;placeBtn.disabled=true;shotPrev.hidden=true;err2.textContent="";
+    shotBlob=null;placeBtn.disabled=false;shotPrev.hidden=true;err2.textContent="";
     var f=shotIn.files&&shotIn.files[0];
     if(!f)return;
     if(f.type&&f.type.indexOf("image/")!==0){fail2("Please choose an image (a screenshot).");return}
@@ -970,8 +970,8 @@ html.viridian th{color:var(--vir2)}
   placeBtn.addEventListener("click",function(){
     var ref=payRef.value.trim();
     if(!pend){fail2("Something went wrong. Press Back and try again.");return}
-    if(!REF_OPT[method]&&ref.length<3){fail2("Enter the name or username your payment is coming from.");return}
-    if(!shotBlob){fail2("Attach a screenshot of your payment first.");return}
+    if(!REF_OPT[method]&&ref.length<3){fail2("Enter the name on your "+method+" account.");payRef.focus();return}
+    if(!shotBlob){fail2("Please attach a screenshot of your payment first. Tap \"Choose File\" above, then press Place order again.");try{shotIn.scrollIntoView({behavior:"smooth",block:"center"})}catch(e){}return}
     err2.textContent="";
     var people=verified.roblox.map(function(r){return{name:r.username,robux:r.robux}});
     if(PREVIEW){showReceipt("PREVIEW",people);stepPay.hidden=true;return}
