@@ -113,7 +113,16 @@ td small{display:block;color:var(--pm);font-size:.78rem;margin-top:2px;font-weig
   fetch(API+"/invoice.json"+qs).then(function(r){if(!r.ok)throw new Error("status "+r.status);return r.json()}).then(draw).catch(function(){
     fail("We couldn't load this invoice. Check that you opened the full link, or message @lucidsugc on Discord with your order number.");
   });
-  $("pr").addEventListener("click",function(){window.print()});
+  // Print opens the real one-page PDF in a new tab (print from there), which is exact on every browser.
+  $("pr").addEventListener("click",function(){
+    var b=$("pr"),w=null;try{w=window.open("","_blank")}catch(e){}
+    b.textContent="Opening...";
+    fetch(API+"/invoice.pdf"+qs).then(function(r){if(!r.ok)throw new Error("status");return r.blob()}).then(function(bl){
+      var u=URL.createObjectURL(new Blob([bl],{type:"application/pdf"}));
+      if(w&&!w.closed)w.location.href=u;else window.location.href=u;
+      b.textContent="Print";
+    }).catch(function(){if(w)try{w.close()}catch(e){}b.textContent="Print";window.print()});
+  });
   $("dl").addEventListener("click",function(){
     var b=$("dl");b.textContent="Preparing...";
     fetch(API+"/invoice.pdf"+qs).then(function(r){if(!r.ok)throw new Error("status");return r.blob()}).then(function(bl){
