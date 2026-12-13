@@ -69,7 +69,9 @@ a.row:active{transform:none}
 .sheet{background:var(--surface);color:var(--ink);width:100%;max-width:560px;max-height:100%;overflow-y:auto;border-radius:22px 22px 0 0;border-top:1px solid var(--accent);padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));animation:rise .45s cubic-bezier(.2,.7,.2,1)}
 .sheet h2{margin:0 0 6px}
 .sheet img{display:block;width:100%;height:auto;border-radius:12px;animation:fade .7s ease-out}
-.err{color:#e5707a;font-size:.9rem;min-height:1.3em;margin:-6px 0 0}
+.err{color:#e5707a;font-size:.9rem;line-height:1.5;min-height:1.3em;margin:10px 0 6px;overflow-wrap:anywhere}
+.err a.jg{display:inline-block;margin:6px 8px 0 0;padding:6px 12px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.85rem}
+.err a.jg:hover{background:rgba(212,175,55,.12)}
 [hidden]{display:none!important}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes rise{from{transform:translateY(26px);opacity:0}to{transform:none;opacity:1}}
@@ -784,7 +786,10 @@ html.viridian th{color:var(--vir2)}
   }
 
   var RID=/^[1-9]\d{0,11}$/,DID=/^\d{17,20}$/,lastId="",MAXP=5,verified=null,splitMode=false,amtEdited=false;
-  function fail(msg,el){err.textContent=msg;if(el&&el.focus)el.focus()}
+  function fail(msg,el,links){err.textContent=msg;
+    if(links&&links.length){var w=document.createElement("div");links.forEach(function(g){var a=document.createElement("a");a.className="jg";a.href=g[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent="Join "+g[0];w.appendChild(a)});err.appendChild(w)}
+    if(el&&el.focus)el.focus()}
+  function joinLinks(j){var out=[];(j&&j.missingIds||[]).forEach(function(id){for(var k=0;k<GROUPS.length;k++){if(GROUPS[k][1].indexOf("/"+id+"/")>0){out.push(GROUPS[k]);break}}});return out}
   function showReceipt(id,people,dn,when){
     img.src=drawReceipt(order,people,method,id,when);lastId=id;
     $("orderLine").textContent="Order ID: "+id+(dn?" (Discord: "+dn+")":"");
@@ -794,7 +799,7 @@ html.viridian th{color:var(--vir2)}
   var PAY_INFO={Zelle:"4046948137",Venmo:"@lucidsugc",PayPal:"@lucidsugcllc",Crypto:"see the #crypto-wallets channel in Lucid's Market on Discord"};
   var REF_HINT={Zelle:"Your Zelle confirmation number",Venmo:"Venmo transaction ID, or the note you wrote",PayPal:"PayPal transaction ID, or the note you wrote",Crypto:"The transaction hash (TXID)"};
   var stepPay=$("stepPay"),shotIn=$("shot"),shotPrev=$("shotPrev"),placeBtn=$("place"),err2=$("err2"),payRef=$("payRef"),shotBlob=null,pend=null;
-  function fail2(m){err2.textContent=m}
+  function fail2(m,links){err2.textContent=m;if(links&&links.length){var w=document.createElement("div");links.forEach(function(g){var a=document.createElement("a");a.className="jg";a.href=g[1];a.target="_blank";a.rel="noopener noreferrer";a.textContent="Join "+g[0];w.appendChild(a)});err2.appendChild(w)}}
   function updPlace(){placeBtn.disabled=!(shotBlob&&payRef.value.trim().length>=3)}
 
   // ---- who the Robux is for ----
@@ -869,7 +874,7 @@ html.viridian th{color:var(--vir2)}
       case "discord member":return "That Discord account isn't in Lucid's Market yet. Join the server, then try again.";
       case "roblox id":return "We couldn't find that Roblox user ID"+who+". Check the number and try again.";
       case "roblox banned":return "The Roblox account"+who+" is banned, so it can't be paid out.";
-      case "roblox groups":return "The Roblox account"+who+" isn't in all of the required groups yet. Still missing: "+((j.missing||[]).join(", ")||"some groups")+". Join them (tap View groups below), then try again.";
+      case "roblox groups":return "The Roblox account"+who+" isn't in all of the required groups yet. Still missing: "+((j.missing||[]).join(", ")||"some groups")+". Tap a button below to join each one, then press Continue again.";
       case "verify":return "We couldn't check your accounts right now. Please try again in a minute.";
       case "payref":return "Enter the transaction ID or the note you put on the payment.";
       case "terms":return "Our terms were just updated. Please refresh the page and try again.";
@@ -929,7 +934,7 @@ html.viridian th{color:var(--vir2)}
       .then(function(res){return res.json().catch(function(){return {}}).then(function(j){return {ok:res.ok&&j.ok,j:j}})})
       .then(function(x){
         make.disabled=false;make.textContent=old;
-        if(!x.ok){fail(checkMsg(x.j)||"We couldn't check your accounts. Please try again, or DM @lucidsugc on Discord.");return}
+        if(!x.ok){fail(checkMsg(x.j)||"We couldn't check your accounts. Please try again, or DM @lucidsugc on Discord.",null,joinLinks(x.j));return}
         var rob=x.j.roblox.map(function(r){var m=list.filter(function(l){return l.id===r.id})[0];return{id:r.id,username:r.username,displayName:r.displayName,robux:m?m.robux:0}});
         go({roblox:rob,discord:x.j.discord.name});
       }).catch(function(){make.disabled=false;make.textContent=old;fail("We couldn't reach the server to check your accounts. Please try again.")});
@@ -985,7 +990,7 @@ html.viridian th{color:var(--vir2)}
       }
       var e=new Error("x");e.body=x.j;throw e;
     }).catch(function(e){
-      fail2((e.body&&checkMsg(e.body))||"We couldn't place your order. Please try again, or DM @lucidsugc on Discord.");
+      fail2((e.body&&checkMsg(e.body))||"We couldn't place your order. Please try again, or DM @lucidsugc on Discord.",e.body&&joinLinks(e.body));
       placeBtn.disabled=false;placeBtn.textContent="Place order";updPlace();
     });
   });
@@ -996,10 +1001,12 @@ html.viridian th{color:var(--vir2)}
     ["Lucid's UGC","https://www.roblox.com/groups/32642659/Lucid-s-UGC"],
     ["REB0RN","https://www.roblox.com/groups/33379712/REB0RN#!/about"],
     ["Noxel","https://www.roblox.com/communities/492168807/Noxel#!/about"],
-    ["layrd","https://www.roblox.com/communities/1022924088/layrd#!/about"],
     ["LUCID $OCIETY","https://www.roblox.com/communities/395645375/LUCID-OCIETY#!/about"],
     ["snyperd","https://www.roblox.com/communities/35269095/snyperd#!/about"],
-    ["Lucid's Emotes","https://www.roblox.com/communities/713333780/Lucid-s-Emotes#!/about"]
+    ["Lucid's Emotes","https://www.roblox.com/communities/713333780/Lucid-s-Emotes#!/about"],
+    ["Cradle's Outlet","https://www.roblox.com/communities/33541696/Cradle-s-Outlet#!/about"],
+    ["cupcakied","https://www.roblox.com/communities/35843837/cupcakied#!/about"],
+    ["destroy","https://www.roblox.com/communities/15816011/destroy#!/about"]
   ];
   function showInfo(title,fill){infoTitle.textContent=title;infoBody.textContent="";fill(infoBody);info.hidden=false;infoClose.focus()}
   function closeInfo(){info.hidden=true}
