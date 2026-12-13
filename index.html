@@ -915,7 +915,7 @@ html.viridian th{color:var(--vir2)}
     var list=rr2.list;
     function go(v){
       verified=v;pend={di:di,list:list};
-      $("payLine").textContent="Send "+money(totalFor(order.p,method))+" with "+method+", then add the transaction ID and a screenshot of the payment below.";
+      $("payLine").textContent="Send "+money(totalFor(order.p,method))+" with "+method+", then "+(REF_OPT[method]?"add":"enter who is paying and add")+" a screenshot of the payment below.";
       var pi=$("payInfo"),inf=PAY_INFO[method];
       if(inf){pi.textContent="Send to: "+inf+(PAY_NAME[method]?". The recipient name that shows up should be "+PAY_NAME[method]+".":".");pi.hidden=false}else pi.hidden=true;
       var vb=$("verBox");vb.textContent="";
