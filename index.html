@@ -542,8 +542,6 @@ html.viridian th{color:var(--vir2)}
     <li>Once your payout is complete, please vouch in the vouches channel of Lucid's Market on Discord.</li>
     <li>If you joined the groups less than 3 days ago, DM @lucidsugc 3 days later and Lucid will pay you out.</li>
    </ol>
-   <button class="cta" id="dl" type="button">Download image</button>
-   <p class="note">If nothing downloads, press and hold the image to save it, or take a screenshot.</p>
    <button class="ghost" id="back" type="button">Close</button>
   </div>
  </div>
@@ -996,7 +994,6 @@ html.viridian th{color:var(--vir2)}
       placeBtn.disabled=false;placeBtn.textContent="Place order";updPlace();
     });
   });
-  $("dl").addEventListener("click",function(){download(img.src,"order-"+lastId+".png")});
 
   var info=$("info"),infoTitle=$("infoTitle"),infoBody=$("infoBody"),infoClose=$("infoClose");
   var GROUPS=[
