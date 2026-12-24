@@ -892,6 +892,7 @@ html.viridian th{color:var(--vir2)}
       case "split":return "The Robux amounts no longer add up. Go back and check them.";
       case "price":return "Prices were just updated. Please refresh the page and try again.";
       case "shot":return "That screenshot couldn't be used. Try a different one.";
+      case "duplicate":return "Duplicate payment ticket already made"+(j.orderId?" (order "+j.orderId+")":"")+". Don't submit it again. If you need help, DM @lucidsugc on Discord.";
     }
     return null;
   }
