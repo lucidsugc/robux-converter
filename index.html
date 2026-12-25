@@ -574,8 +574,8 @@ html.viridian th{color:var(--vir2)}
 (function(){
   var ORDER_API="https://robux-orders.rrmuallem.workers.dev";
   var PREVIEW=/[?&]preview=1/.test(location.search);
-  // Christmas sale: $0.75 off per 1,000 Robux until 11:59 PM Eastern on Dec 25 2026, then the normal rates return.
-  var SALE_END=1798261200000,SALE=Date.now()<SALE_END;
+  // Christmas sale: ended early, at 1:43 PM Eastern on Dec 25 2026. The holiday look stays for the rest of the day.
+  var SALE_END=1798224180000,SALE=Date.now()<SALE_END;
   var REGULAR=[
     {from:0,      to:9999,     perK:7},
     {from:10000,  to:99999,    perK:6.25},
@@ -602,7 +602,7 @@ html.viridian th{color:var(--vir2)}
   })();
 
   (function(){
-    var cd=$("cd");if(!SALE||!cd)return;
+    var cd=$("cd");if(!SALE){var sb=$("sale");if(sb)sb.remove();return}if(!cd)return;
     function p(n){return (n<10?"0":"")+n}
     function tick(){
       var ms=SALE_END-Date.now();
